@@ -6,12 +6,12 @@
 <style>body{margin:0}</style>
 </head>
 <body>
-<title>Keystone LOS Overview</title>
+<title>Keystone Prototype Overview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one reading column, same system as the All-in-One Stack page. A table of contents up top, the loan journey drawn as a track of stages. */
+/* Layout: one reading column. A table of contents up top, the loan journey drawn as a track of stages. */
 :root {
   --bg: #F3F5F2; --surface: #FFFFFF; --surface-2: #F8FAF7; --ink: #17201C; --muted: #5B6761; --line: #DCE2DD;
   --accent: #1F5F4A; --accent-ink: #FFFFFF; --accent-weak: #E2EEE8;
@@ -112,18 +112,18 @@ td.ex { color: var(--muted); font-size: 13px; }
 
 <div class="wrap">
   <header style="display:flex;flex-direction:column;gap:14px">
-    <div class="brandbar"><span class="mark">K</span><span class="wordmark">Keystone</span><span class="eyebrow" style="margin-left:6px">Product overview</span></div>
-    <h1>One AI-powered loan origination system, from application to investor</h1>
-    <p class="lead">Keystone replaces the LOS and the stack of tools bolted around it. It gathers verified data first, then guides every person on the file to clear to close.</p>
-    <p class="tagline">Verified data. Clear next steps. Clear to close, sooner.</p>
+    <div class="brandbar"><span class="mark">K</span><span class="wordmark">Keystone</span><span class="eyebrow" style="margin-left:6px">Personal project</span></div>
+    <h1>A mortgage loan origination prototype, vibe-coded with AI</h1>
+    <p class="lead">Some friends and I kept talking about vibe coding: describing what you want in plain English and letting AI write the code. So I tried it, using the subject I know best: how a mortgage loan moves from application to investor.</p>
+    <p class="tagline">A personal learning project, built on my own time with AI tools. Not a product or a business. Not affiliated with or endorsed by any employer. All data is sample data.</p>
     <nav class="toc" aria-label="Sections">
-      <a href="#what">What it is</a><a href="#who">Who it's for</a><a href="#journey">How a loan moves</a><a href="#data">Verification</a><a href="#cs">Four C's</a><a href="#alerts">Alerts and conditions</a><a href="#roles">Every role</a><a href="#compliance">Compliance and QC</a><a href="#audit">Audits and delivery</a><a href="#reporting">Reporting</a><a href="#stack">Tech stack</a><a href="#switch">Switching</a><a href="#plans">Plans</a><a href="#new">What's new</a>
+      <a href="#what">What it is</a><a href="#who">Why I built it</a><a href="#journey">How a loan moves</a><a href="#data">Verification</a><a href="#cs">Four C's</a><a href="#alerts">Alerts and conditions</a><a href="#roles">Every role</a><a href="#compliance">Compliance and QC</a><a href="#audit">Audits and delivery</a><a href="#reporting">Reporting</a><a href="#new">What's new</a>
     </nav>
   </header>
 
   <section id="what">
-    <h2>What Keystone is</h2>
-    <p>Most lenders run an LOS plus a dozen outside tools for verifications, income calculation, ordering, compliance and QC. Staff move data between them by hand. Keystone puts that work in one place.</p>
+    <h2>What the prototype explores</h2>
+    <p>One question: what would it feel like if verification, conditions, compliance checks and audits all lived in the same place as the loan? Keystone is a clickable answer, built for fun.</p>
     <div class="pillars">
       <div class="card"><h3>Digital first</h3><p>Borrowers connect payroll, bank and tax accounts instead of hunting for paperwork. Verified data flows straight into the loan.</p></div>
       <div class="card"><h3>Verified, not stated</h3><p>Every data point shows whether it came from the borrower or a verified source. Gaps are flagged and fixed in one click.</p></div>
@@ -131,18 +131,18 @@ td.ex { color: var(--muted); font-size: 13px; }
       <div class="card"><h3>Guided for every role</h3><p>Each person sees their own checklist and their next best action.</p></div>
       <div class="card"><h3>QC on every loan</h3><p>Checks run at every milestone, not on a sample after closing.</p></div>
     </div>
-    <p class="note">Keystone is in development. This overview describes the product as designed and is updated as the product changes.</p>
+    <p class="note">Keystone is a personal learning project, not a product and not for sale. Everything in it is sample data.</p>
   </section>
 
   <section id="who">
-    <h2>Who it's for</h2>
-    <p>Keystone is built for retail lending, where the lender takes, processes, underwrites, closes and funds its own loans.</p>
+    <h2>Why I built it</h2>
+    <p>Vibe coding came up again and again in conversations with friends. Instead of just talking about it, I wanted to see what someone with mortgage experience, but without a software team, could build with AI.</p>
     <div class="grid3">
-      <div class="card"><h3>Community banks and credit unions</h3><p class="small" style="margin-top:6px">Exam-ready audit trail and compliance reports. Portfolio and sold loans in one system. Core banking connection. CRA and HMDA reporting.</p></div>
-      <div class="card"><h3>Retail mortgage lenders</h3><p class="small" style="margin-top:6px">One platform in place of the LOS plus outside tools. Less re-keying. Faster time to clear to close.</p></div>
-      <div class="card"><h3>New and growing lenders</h3><p class="small" style="margin-top:6px">Start on a complete system without stitching vendors together.</p></div>
+      <div class="card"><h3>Start with what you know</h3><p class="small" style="margin-top:6px">I wrote out each role in plain English: what they do, what they check, and what usually goes wrong on a file.</p></div>
+      <div class="card"><h3>Let AI write the code</h3><p class="small" style="margin-top:6px">An AI coding tool turned those descriptions into screens: pipeline, loan file, conditions, documents, letters and reports.</p></div>
+      <div class="card"><h3>Test it like a real file</h3><p class="small" style="margin-top:6px">I clicked through every screen the way I would work a loan, and sent back what was wrong until it made sense.</p></div>
     </div>
-    <p>All major loan types are supported from day one: Conventional (Fannie Mae and Freddie Mac), FHA, VA, USDA, Jumbo and Non-QM, for purchase, refinance and HELOC.</p>
+    <p>The sample file covers the usual loan types (Conventional, FHA, VA, USDA, Jumbo and Non-QM) for purchase, refinance and HELOC.</p>
   </section>
 
   <section id="journey">
@@ -278,59 +278,16 @@ td.ex { color: var(--muted); font-size: 13px; }
     <p><b>Leaderboards</b> rank each person against others with the same manager, on the same KPIs, with "your standing" on each. Quality metrics sit beside speed metrics, so nobody wins by rushing. <b>Your pace</b> shows personal streaks and bests.</p>
   </section>
 
-  <section id="stack">
-    <h2>One platform in place of your tech stack</h2>
-    <p>Keystone brings the tools lenders buy around their LOS inside, in one of three ways. Your team never leaves Keystone.</p>
-    <div class="tbl wide"><table>
-      <thead><tr><th>How</th><th>What it means</th><th>Examples</th></tr></thead>
-      <tbody>
-        <tr><td><span class="tag b">Built in</span></td><td>Keystone's own capability</td><td class="ex">Credit, income, asset and property analysis; document recognition; ordering hub; 100% QC; workflow and alerts; reporting; borrower application and portal</td></tr>
-        <tr><td><span class="tag info">Embedded</span></td><td>Specialist data delivered inside Keystone, on one contract and one invoice</td><td class="ex">Credit reports; employment, income and asset verification; tax transcripts; AVMs; appraisal, HOA and flood orders; fraud and OFAC checks; insurance and mortgage insurance quotes</td></tr>
-        <tr><td><span class="tag n">Connected</span></td><td>Systems you are required to use or already own</td><td class="ex">DU, LPA and GUS; your pricing engine; compliance engine; title; closing documents; eSign and eClose</td></tr>
-      </tbody>
-    </table></div>
-    <p>Verification uses a cost-saving order: borrower-permissioned payroll and bank data first, paid databases only when needed. <a href="tech-stack.html">See the full stack map</a>.</p>
-  </section>
-
-  <section id="switch">
-    <h2>Switching without disruption</h2>
-    <p>Changing an LOS is a big decision, so Keystone makes the move gradual and supported.</p>
-    <ol class="steps">
-      <li class="card"><h3>Bring your loans over</h3><p>In-progress and past loans are imported from your current LOS, documents included, using the industry-standard MISMO format.</p></li>
-      <li class="card"><h3>Run both side by side</h3><p>New applications start in Keystone while loans already in process finish where they started. Reporting covers both.</p></li>
-      <li class="card"><h3>Set up for you</h3><p>Fee tables, conditions, workflows, users and file contacts are configured from how your team works today.</p></li>
-      <li class="card"><h3>Role-based training</h3><p>Short onboarding for each role, reinforced by the built-in workflow checklists.</p></li>
-      <li class="card"><h3>Agreed success targets</h3><p>A go-live checklist and 90-day measures such as time to clear to close and data gaps per file.</p></li>
-      <li class="card"><h3>Contract transition help</h3><p>Credits toward the remaining term of the system you are leaving.</p></li>
-    </ol>
-  </section>
-
-  <section id="plans">
-    <h2>Plans</h2>
-    <div class="card ai"><span class="gem" aria-hidden="true"></span><div>
-      <p><b>AI is part of every plan, not an add-on.</b> Pricing details are available on request. Every plan includes:</p>
-      <ul class="check small">
-        <li>Workflows, milestones, role checklists and the ordering hub</li>
-        <li>Rule-based conditions, alerts, compliance checks and audits</li>
-        <li>Document recognition and data extraction from uploads</li>
-        <li>Income calculation, including self-employed income from tax returns</li>
-        <li>Insights and restructuring suggestions for loan officers and underwriters</li>
-        <li>Written underwriting summary and recommendation</li>
-        <li>AI-assisted QC, closing audit and appraisal review</li>
-        <li>In-loan assistant, borrower application and portal, reporting and leaderboards</li>
-      </ul></div></div>
-  </section>
-
   <section id="new">
     <h2>What's new</h2>
     <div class="tbl news"><table>
       <thead><tr><th>Date</th><th>Update</th></tr></thead>
       <tbody>
+        <tr><td class="d">Dec 10, 2026</td><td>Reframed as a personal vibe-coding project. Product pitch, plans and market pages removed</td></tr>
         <tr><td class="d">Dec 10, 2026</td><td>Conditions tab with Open, Cleared and Waived statuses, PTA/PTD/PTF/PTS categories and owners by condition type; approval letter download; 1008-style loan summary; start a new loan from the pipeline; document snippets with extracted data highlighted</td></tr>
         <tr><td class="d">Nov 5, 2026</td><td>Sign-in screen with role selection and a "Today in mortgage" view: rates, mortgage company stocks, industry news, a compliance note of the day and team shout-outs</td></tr>
         <tr><td class="d">Oct 12, 2026</td><td>Overview rebuilt as a branded web page, matching the Keystone brand guide</td></tr>
-        <tr><td class="d">Oct 12, 2026</td><td>Keystone brand guide: voice, color, type and the keystone arch, applied across the product</td></tr>
-        <tr><td class="d">Oct 12, 2026</td><td>AI features included in every plan</td></tr>
+        <tr><td class="d">Oct 12, 2026</td><td>Keystone brand guide: voice, color, type and the keystone arch, applied across the prototype</td></tr>
         <tr><td class="d">Oct 12, 2026</td><td>Disclosure desk, lock desk, post-closer and capital markets roles with workflows, reporting and leaderboards</td></tr>
         <tr><td class="d">Oct 12, 2026</td><td>Post-close audit, investor package and delivery, purchase reconciliation</td></tr>
         <tr><td class="d">Oct 12, 2026</td><td>Closing audit milestone: signed package checked against the loan file before funding</td></tr>
@@ -346,7 +303,7 @@ td.ex { color: var(--muted); font-size: 13px; }
     </table></div>
   </section>
 
-  <div class="promise">Keystone · Verified data. Clear next steps. Clear to close, sooner.</div>
+  <div class="promise">Keystone · A personal vibe-coding project by Jammie Jelks. Not a product. Not affiliated with any employer. Sample data only.</div>
 </div>
 
 </body>

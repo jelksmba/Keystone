@@ -392,6 +392,7 @@ tr.me-row td { background: var(--accent-weak); }
 .rolepick[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-weak); box-shadow: inset 0 0 0 1px var(--accent); }
 .login .go { padding: 10px 14px; font-size: 14px; }
 .login .fine { font-size: 12px; color: var(--muted); }
+.login .hobby { margin: 10px 0 0; padding: 8px 10px; border-radius: 6px; background: var(--accent-weak); color: var(--ink); line-height: 1.45; }
 .today { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .today-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .today-head h2 { font-size: 20px; }
@@ -491,12 +492,12 @@ mark.hl.focus { outline: 2px solid #1F5F4A; outline-offset: 1px; animation: hlpu
   <div class="login-in">
     <form class="card signin" id="loginForm" autocomplete="off">
       <div class="brandline"><div class="brand-mark">K</div><div><div class="brand-name">Keystone</div><div class="brand-sub">Loan origination</div></div></div>
-      <div><h1>Sign in</h1><p class="promise" style="margin:6px 0 0">Verified data. Clear next steps. Clear to close, sooner.</p></div>
+      <div><h1>Sign in</h1><p class="promise" style="margin:6px 0 0">Verified data. Clear next steps. Clear to close, sooner.</p><p class="fine hobby"><b>Personal vibe-coding project.</b> Built on my own time with AI tools. Not a product or a business. Not affiliated with or endorsed by any employer. All data is sample data.</p></div>
       <div class="fld"><label class="label" for="loginEmail">Work email</label><input id="loginEmail" type="email" value="grace.whitfield@summitridge.bank"></div>
       <div class="fld"><label class="label" for="loginPw">Password</label><input id="loginPw" type="password" value="prototype"></div>
       <div class="fld"><span class="label" id="roleLbl">Prototype: choose who you are</span><div class="rolegrid" id="rolegrid" role="group" aria-labelledby="roleLbl"></div></div>
       <button class="btn primary go" type="submit" id="loginGo">Sign in as Grace Whitfield</button>
-      <p class="fine" style="margin:0">Prototype with sample data. In the real product your role and permissions come from your account, with single sign-on and multi-factor authentication.</p>
+      <p class="fine" style="margin:0"><b>Personal vibe-coding project.</b> A personal learning project, built on my own time with AI tools. Not a product or a business. Not affiliated with or endorsed by any employer. All data is sample data. Pick any role to look around.</p>
     </form>
     <div class="today">
       <div class="today-head"><h2>Today in mortgage</h2><span class="small muted" id="todayDate"></span></div>
@@ -530,7 +531,7 @@ mark.hl.focus { outline: 2px solid #1F5F4A; outline-offset: 1px; animation: hlpu
           </div>
         </div>
       </div>
-      <p class="fine" style="margin:0">Rates, quotes and headlines on this screen are sample data for the prototype. At launch they come from licensed market and news feeds.</p>
+      <p class="fine" style="margin:0">Rates, quotes and headlines on this screen are made-up sample data, not live market information.</p>
     </div>
   </div>
 </div>
@@ -572,7 +573,7 @@ mark.hl.focus { outline: 2px solid #1F5F4A; outline-offset: 1px; animation: hlpu
         </optgroup>
       </select>
     </div>
-    <div class="rail-foot">Prototype with sample data. In the real product, your role comes from your login.<br><button class="signout" type="button" id="signOut">Sign out</button></div>
+    <div class="rail-foot">Personal learning project. Sample data only.<br><button class="signout" type="button" id="signOut">Sign out</button></div>
   </aside>
   <main id="main"></main>
 </div>
