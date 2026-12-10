@@ -431,6 +431,58 @@ tr.me-row td { background: var(--accent-weak); }
 .signout { background: none; border: 0; padding: 0; color: var(--muted); font-size: 12px; text-decoration: underline; text-align: left; }
 @media (max-width: 980px) { .login-in { grid-template-columns: minmax(0, 1fr); } .login .signin { position: static; } }
 @media (max-width: 640px) { .wgrid { grid-template-columns: minmax(0, 1fr); } }
+/* conditions */
+.cat-tag { display: inline-block; font: 600 11px/1 "IBM Plex Mono", monospace; padding: 4px 6px; border-radius: 4px; background: var(--accent-weak); color: var(--accent); letter-spacing: .02em; }
+.cat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.cat-card { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; position: relative; min-width: 0; }
+.cat-card[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.cat-k { font: 600 12px "IBM Plex Mono", monospace; color: var(--accent); }
+.cat-n { font-size: 18px; font-weight: 600; font-family: "Schibsted Grotesk", sans-serif; }
+.cat-done { position: absolute; top: 8px; right: 10px; font-size: 11px; color: var(--ok); }
+.cond-tbl .grp-row td { background: var(--surface-2); font-size: 12.5px; padding-top: 8px; padding-bottom: 8px; }
+.legend { max-width: 90ch; line-height: 1.5; }
+@media (max-width: 720px) { .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* loan summary button */
+.sum-btn { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; padding: 9px 14px; border-radius: 8px; box-shadow: 0 2px 0 rgba(0,0,0,.12); }
+.sum-btn:hover { filter: brightness(1.08); }
+.sum-sub { font-weight: 400; font-size: 12px; opacity: .85; border-left: 1px solid currentColor; padding-left: 8px; }
+/* letter + summary modal */
+.letter-modal { position: fixed; z-index: 31; top: 4vh; left: 50%; transform: translateX(-50%); width: min(860px, calc(100vw - 24px)); max-height: 92vh; display: flex; flex-direction: column; background: var(--bg); border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.3); overflow: hidden; }
+.letter-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.letter-scroll { overflow: auto; padding: 16px; background: var(--surface-2); }
+.letter-scroll .lt-sheet { box-shadow: 0 1px 4px rgba(0,0,0,.12); border-radius: 4px; }
+.nl-modal { max-width: 640px; }
+.nl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nl-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.nl-grid input, .nl-grid select { font: inherit; font-size: 14px; color: var(--ink); }
+.nl-wide { grid-column: 1 / -1; }
+@media (max-width: 560px) { .nl-grid { grid-template-columns: 1fr; } }
+/* document snippet */
+.snippet { background: #FFFFFF; color: #1d2420; font-family: "Public Sans", sans-serif; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.sn-bar { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11px; color: #5b665f; border-bottom: 1px dashed #d6ddd8; padding-bottom: 6px; margin-bottom: 8px; }
+.sn-key { display: inline-flex; gap: 4px; align-items: center; }
+.sn-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-left: 6px; }
+.k-ok, .hl-ok { background: #DDF0E4; } .k-warn, .hl-warn { background: #FBE7BE; } .k-bad, .hl-bad { background: #F9D3CF; }
+.sn-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-bottom: 2px solid #1d2420; padding-bottom: 4px; margin-bottom: 8px; font-size: 13px; }
+.sn-head span { color: #5b665f; font-size: 11.5px; }
+.sn-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 10px; margin: 6px 0; }
+.sn-grid span { color: #5b665f; }
+.snippet .sn-t { width: 100%; border-collapse: collapse; margin: 6px 0; }
+.snippet .sn-t th { text-align: left; font-weight: 600; font-size: 11px; color: #5b665f; border-bottom: 1px solid #d6ddd8; }
+.snippet .sn-t td { border-bottom: 1px solid #eef1ef; }
+.snippet p { margin: 6px 0; line-height: 1.55; }
+.sn-calc { margin-top: 8px; padding: 6px 8px; background: #f3f5f3; border-radius: 4px; font-size: 11.5px; }
+.sn-tot { text-align: right; font-weight: 600; margin-top: 6px; }
+.sn-empty { color: #5b665f; padding: 18px 4px; text-align: center; }
+mark.hl { color: inherit; padding: 1px 3px; border-radius: 3px; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+mark.hl sup { font: 600 9px "IBM Plex Mono", monospace; margin-left: 2px; color: #3c4640; }
+mark.hl.hl-bad { box-shadow: inset 0 -2px 0 #B0322A; } mark.hl.hl-warn { box-shadow: inset 0 -2px 0 #9A6200; }
+mark.hl.focus { outline: 2px solid #1F5F4A; outline-offset: 1px; animation: hlpulse 1.2s ease-out 2; }
+@keyframes hlpulse { 0% { outline-color: #E2A52C; } 100% { outline-color: #1F5F4A; } }
+.xrow { cursor: pointer; } .xrow:hover td { background: var(--surface-2); } .xrow.focus td { background: var(--accent-weak); }
+.xnum { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font: 600 10px "IBM Plex Mono", monospace; background: var(--ok-bg); color: var(--ok); }
+.xnum.x-warn { background: var(--warn-bg); color: var(--warn); } .xnum.x-bad { background: var(--bad-bg); color: var(--bad); }
+@media print { body * { visibility: hidden !important; } .letter-modal, .letter-modal .lt-sheet, .letter-modal .lt-sheet * { visibility: visible !important; } .letter-modal { position: absolute; inset: 0 auto auto 0; transform: none; width: 100%; max-height: none; box-shadow: none; } .letter-bar { display: none; } .letter-scroll { overflow: visible; padding: 0; background: #fff; } .letter-scroll .lt-sheet { box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { .ticker { overflow-x: auto; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -533,6 +585,7 @@ const money = (n, d = 0) => '$' + Number(n).toLocaleString('en-US', { minimumFra
 const pad = n => String(n).padStart(2, '0');
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const parseDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const fmtLong = d => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 const fmtDate = d => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 const HOLIDAYS = ['2026-11-11', '2026-11-26', '2026-12-25', '2027-01-01', '2027-01-18', '2027-02-15'];
 // TRID "specific" business day: every day except Sundays and federal holidays
@@ -553,7 +606,7 @@ const LOAN = {
   id: 'LN-2026-10482', borrower: 'Maya Okafor', purpose: 'Purchase', refiType: '', loanType: 'Conventional', category: 'Agency', investor: 'Fannie Mae', docType: 'Full doc', altDoc: '', incomeType: 'Wage earner', fthb: 'Yes', fthbSource: 'POS application · Sep 28', propertyType: 'PUD', units: '1', occupancy: 'Primary residence',
   amount: 520000, price: 650000, rate: 6.125, term: 360, lockExp: '2026-11-20',
   address: '4182 Larkspur Ct, Elk Grove, CA 95758', county: 'Sacramento County',
-  income: 10983.33, taxes: 676, hoi: 142, hoa: 85,
+  income: 10983.33, taxes: 676, hoi: 142, hoa: 85, marketRent: 4200, secondLien: 0,
 };
 // Liabilities: what the application says vs. the credit report vs. the payment used to qualify
 const LIABS = [
@@ -582,7 +635,7 @@ const pAndI = (() => { const r = LOAN.rate / 100 / 12; return LOAN.amount * r / 
 
 const state = {
   waiving: null,
-  waiving: null, purchased: false, lockLog: [], auditRes: {}, trailing: false, delivered: false, deliveryMethod: '', journeyOpen: false, msDates: { 0: ['Sep 29', 'Jordan Reyes'], 1: ['Sep 30', 'Disclosure desk'], 2: ['Oct 1', 'Tam Nguyen'], 3: ['Oct 2', 'Tam Nguyen'], 4: ['Oct 12', 'Tam Nguyen'], 5: ['Oct 12', 'Grace Whitfield'] }, editProfile: false, alertsOpen: false, formerAdded: false, dismissed: {}, appPage: 0, sel: 'LN-2026-10482', view: 'pipeline', period: 'Month', wfOpen: true, manual: {}, tab: 'summary', split: false, doc: 'bank-sep', ms: 5, decision: null, condTab: 'uw',
+  waiving: null, purchased: false, lockLog: [], auditRes: {}, trailing: false, delivered: false, deliveryMethod: '', journeyOpen: false, msDates: { 0: ['Sep 29', 'Jordan Reyes'], 1: ['Sep 30', 'Disclosure desk'], 2: ['Oct 1', 'Tam Nguyen'], 3: ['Oct 2', 'Tam Nguyen'], 4: ['Oct 12', 'Tam Nguyen'], 5: ['Oct 12', 'Grace Whitfield'] }, editProfile: false, alertsOpen: false, formerAdded: false, dismissed: {}, appPage: 0, sel: 'LN-2026-10482', view: 'pipeline', period: 'Month', wfOpen: true, manual: {}, tab: 'summary', split: false, doc: 'bank-sep', ms: 5, decision: null, condView: 'open', condCat: 'All', letterOpen: false, summaryOpen: false, newLoanOpen: false, docFocus: null,
   closeDate: '2026-11-13', undisclosedConfirmed: false, lastRun: 'Oct 12, 9:14 AM',
 };
 
@@ -599,24 +652,48 @@ const DATA = [
   { id: 'occ', field: 'Occupancy', stated: 'Primary residence', verified: '—', source: 'Needs verification (no conflicting address)', status: 'stated' },
 ];
 
+// Conditions. Status is Open, Cleared or Waived. An open condition moves through stages:
+// new (rules wrote it; underwriter validates) -> requested -> received (waiting for sign-off).
+// Category: PTA prior to approval, PTD prior to docs, PTF prior to funding, PTS prior to shipping.
+// Owner follows the condition type (COND_TYPES). Sign-off defaults by category; the underwriter can delegate it.
 const CONDS = [
-  // preliminary
-  { id: 'P1', list: 'pre', title: 'Two most recent pay stubs', assigned: 'Borrower', signoff: 'Processor', timing: 'Prior to UW', status: 'Cleared', source: 'Auto · application', by: 'Payroll connection (digital)', released: true },
-  { id: 'P2', list: 'pre', title: '2024 and 2025 W-2s', assigned: 'Borrower', signoff: 'Processor', timing: 'Prior to UW', status: 'Cleared', source: 'Auto · application', by: 'Tax transcripts (digital)', released: true },
-  { id: 'P3', list: 'pre', title: 'Two months bank statements, all accounts', assigned: 'Borrower', signoff: 'Processor', timing: 'Prior to UW', status: 'Cleared', source: 'Auto · application', by: 'Plaid (digital)', released: true },
-  { id: 'P4', list: 'pre', title: 'Fully executed purchase contract', assigned: 'Loan officer', signoff: 'Processor', timing: 'Prior to UW', status: 'Cleared', source: 'Auto · purchase', by: 'J. Reyes (LO)', released: true },
-  { id: 'P5', list: 'pre', title: 'Gift letter signed by donor and borrower', assigned: 'Borrower', signoff: 'Processor', timing: 'Prior to UW', status: 'Open', source: 'Auto · gift on application', released: true },
-  // underwriting
-  { id: 'U1', list: 'uw', title: 'Explain and source $6,500 deposit on Sep 3 (Golden 1 ••4471)', assigned: 'Borrower', signoff: 'Underwriter', timing: 'Prior to docs', status: 'Added', source: 'Auto · large deposit rule', released: false },
-  { id: 'U2', list: 'uw', title: 'Explain recurring $412/mo payment to Westlake Financial', assigned: 'Borrower', signoff: 'Underwriter', timing: 'Prior to docs', status: 'Added', source: 'Auto · asset analysis', released: false },
-  { id: 'U3', list: 'uw', title: 'Sign credit inquiry letter (2 inquiries, last 90 days)', assigned: 'Borrower', signoff: 'Processor', timing: 'Prior to docs', status: 'Added', source: 'Auto · credit report', released: false, generated: true },
-  { id: 'U4', list: 'uw', title: 'Sign address letter: 220 W Pine St, Lodi', assigned: 'Borrower', signoff: 'Processor', timing: 'Prior to docs', status: 'Added', source: 'Auto · credit report', released: false, generated: true },
-  { id: 'U5', list: 'uw', title: 'HOA certification and dues statement', assigned: 'Processor', signoff: 'Underwriter', timing: 'Prior to docs', status: 'Open', note: 'Ordered Oct 6 · ETA Oct 16', source: 'Auto · PUD', released: true },
-  { id: 'U6', list: 'uw', title: 'Signed initial 1003', assigned: 'Loan officer', signoff: 'Underwriter', timing: 'Prior to docs', status: 'Open', source: 'Auto · standard', released: true },
-  { id: 'U7', list: 'uw', title: 'Homeowner’s insurance declarations page', assigned: 'Processor', signoff: 'Closer', timing: 'Prior to closing', status: 'Satisfied', note: 'Received Oct 11 from Valley Home Insurance', doc: true, source: 'Auto · standard', released: true },
-  { id: 'U8', list: 'uw', title: 'Verbal VOE within 10 business days of note date', assigned: 'Processor', signoff: 'Underwriter', timing: 'Prior to closing', status: 'Open', note: 'Scheduled automatically at Final approved', source: 'Auto · Fannie guide', released: true },
-  { id: 'U9', list: 'uw', title: 'Wire instructions verified by phone with title', assigned: 'Funder', signoff: 'Funder', timing: 'Prior to funding', status: 'Open', source: 'Auto · standard', released: true },
+  { id: 'P1', list: 'pre', cat: 'PTA', type: 'Borrower document', from: 'Borrower', title: 'Two most recent pay stubs', signoff: 'Processor', status: 'Cleared', source: 'Auto · application', by: 'Cleared via payroll connection (digital)', released: true, doc: 'paystub' },
+  { id: 'P2', list: 'pre', cat: 'PTA', type: 'Borrower document', from: 'Borrower', title: '2024 and 2025 W-2s', signoff: 'Processor', status: 'Cleared', source: 'Auto · application', by: 'Cleared via IRS tax transcripts (digital)', released: true, doc: 'w2-2025' },
+  { id: 'P3', list: 'pre', cat: 'PTA', type: 'Borrower document', from: 'Borrower', title: 'Two months bank statements, all accounts', signoff: 'Processor', status: 'Cleared', source: 'Auto · application', by: 'Cleared via Plaid (digital)', released: true, doc: 'bank-sep' },
+  { id: 'P4', list: 'pre', cat: 'PTA', type: 'Purchase contract', from: 'Loan officer', title: 'Fully executed purchase contract', signoff: 'Processor', status: 'Cleared', source: 'Auto · purchase', by: 'Cleared by T. Nguyen (Processor)', released: true, doc: 'contract' },
+  { id: 'A1', list: 'uw', cat: 'PTA', type: 'Underwriting review', from: 'Underwriter', title: 'Review appraisal and confirm value of $655,000 supports the loan', signoff: 'Underwriter', status: 'Cleared', source: 'Auto · appraisal received', by: 'Cleared by G. Whitfield (Underwriter)', released: true, doc: 'appraisal' },
+  { id: 'A2', list: 'uw', cat: 'PTA', type: 'Underwriting review', from: 'Underwriter', title: 'Review AUS findings: DU Approve/Eligible, run 3', signoff: 'Underwriter', status: 'Cleared', source: 'Auto · AUS', by: 'Cleared by G. Whitfield (Underwriter)', released: true },
+  { id: 'P5', list: 'pre', cat: 'PTD', type: 'Borrower document', from: 'Borrower', title: 'Gift letter signed by donor and borrower', signoff: 'Processor', status: 'Open', stage: 'requested', note: 'Sent Oct 8 · waiting on donor signature', source: 'Auto · gift on application', released: true, doc: 'gift' },
+  { id: 'U1', list: 'uw', cat: 'PTD', type: 'Borrower explanation', from: 'Borrower', title: 'Explain and source $6,500 deposit on Sep 3 (Golden 1 ••4471)', signoff: 'Underwriter', status: 'Open', stage: 'new', source: 'Auto · large deposit rule', released: false, doc: 'bank-sep', docf: 3 },
+  { id: 'U2', list: 'uw', cat: 'PTD', type: 'Borrower explanation', from: 'Borrower', title: 'Explain recurring $412/mo payment to Westlake Financial', signoff: 'Underwriter', status: 'Open', stage: 'new', source: 'Auto · asset analysis', released: false, doc: 'bank-sep', docf: 4 },
+  { id: 'U3', list: 'uw', cat: 'PTD', type: 'Borrower explanation', from: 'Borrower', title: 'Sign credit inquiry letter (2 inquiries, last 90 days)', signoff: 'Processor', status: 'Open', stage: 'new', source: 'Auto · credit report', released: false, generated: true, doc: 'credit', docf: 3 },
+  { id: 'U4', list: 'uw', cat: 'PTD', type: 'Borrower explanation', from: 'Borrower', title: 'Sign address letter: 220 W Pine St, Lodi', signoff: 'Processor', status: 'Open', stage: 'new', source: 'Auto · credit report', released: false, generated: true, doc: 'credit', docf: 4 },
+  { id: 'U10', list: 'uw', cat: 'PTD', type: 'Underwriting review', from: 'Underwriter', title: 'Rerun DU once liabilities are final and confirm DTI', signoff: 'Underwriter', status: 'Open', stage: 'new', source: 'Auto · liabilities changed', released: false },
+  { id: 'U5', list: 'uw', cat: 'PTD', type: 'Third-party document', from: 'HOA', title: 'HOA certification and dues statement', signoff: 'Underwriter', status: 'Open', stage: 'requested', note: 'Ordered Oct 6 · ETA Oct 16', source: 'Auto · PUD', released: true, doc: 'hoa' },
+  { id: 'U6', list: 'uw', cat: 'PTD', type: 'Application and disclosures', from: 'Loan officer', title: 'Signed initial 1003', signoff: 'Underwriter', status: 'Open', stage: 'requested', source: 'Auto · standard', released: true },
+  { id: 'U7', list: 'uw', cat: 'PTD', type: 'Insurance and title', from: 'Insurance agent', title: 'Homeowner’s insurance declarations page', signoff: 'Closer/Funder', status: 'Open', stage: 'received', note: 'Received Oct 11 from Valley Home Insurance', source: 'Auto · standard', released: true },
+  { id: 'U8', list: 'uw', cat: 'PTF', type: 'Verification', from: 'Employer', title: 'Verbal VOE within 10 business days of note date', signoff: 'Underwriter', status: 'Open', stage: 'requested', note: 'Scheduled automatically at Final approved', source: 'Auto · Fannie guide', released: true },
+  { id: 'F1', list: 'uw', cat: 'PTF', type: 'Closing', from: 'Settlement agent', title: 'Signed closing package returned and closing audit passed', signoff: 'Closer/Funder', status: 'Open', stage: 'requested', source: 'Auto · standard', released: true },
+  { id: 'U9', list: 'uw', cat: 'PTF', type: 'Funding', from: 'Settlement agent', title: 'Wire instructions verified by phone with title', signoff: 'Closer/Funder', status: 'Open', stage: 'requested', source: 'Auto · standard', released: true },
+  { id: 'S1', list: 'uw', cat: 'PTS', type: 'Shipping', from: 'Title company', title: 'Final title policy', signoff: 'Closer/Funder', status: 'Open', stage: 'requested', note: 'Issued after recording', source: 'Auto · investor delivery', released: true },
+  { id: 'S2', list: 'uw', cat: 'PTS', type: 'Shipping', from: 'County recorder', title: 'Recorded deed of trust', signoff: 'Closer/Funder', status: 'Open', stage: 'requested', source: 'Auto · investor delivery', released: true },
+  { id: 'S3', list: 'uw', cat: 'PTS', type: 'Shipping', from: 'Settlement agent', title: 'Original note endorsed to Fannie Mae', signoff: 'Closer/Funder', status: 'Open', stage: 'requested', source: 'Auto · investor delivery', released: true },
 ];
+const COND_TYPES = {
+  'Borrower document': 'Processor', 'Borrower explanation': 'Processor', 'Third-party document': 'Processor', 'Verification': 'Processor',
+  'Application and disclosures': 'Loan officer', 'Purchase contract': 'Loan officer',
+  'Underwriting review': 'Underwriter',
+  'Insurance and title': 'Closer/Funder', 'Closing': 'Closer/Funder', 'Funding': 'Closer/Funder', 'Shipping': 'Closer/Funder',
+};
+const COND_CATS = {
+  PTA: ['Prior to approval', 'Needed before the underwriter can approve the loan'],
+  PTD: ['Prior to docs', 'Needed before closing documents are drawn'],
+  PTF: ['Prior to funding', 'Needed before the wire goes out'],
+  PTS: ['Prior to shipping', 'Needed before the file ships to the investor'],
+};
+const ownerOf = c => COND_TYPES[c.type];
+const isRole = (role, who) => { const b = baseRole(role); return b === who || (who === 'Closer/Funder' && (b === 'Closer' || b === 'Funder')); };
+const openIn = (...cats) => CONDS.filter(c => cats.includes(c.cat) && c.status === 'Open');
 
 const ORDERS = [
   ['Credit report (tri-merge)', 'Credit vendor', 'Auto · application authorized', 'Received', 'Sep 29'],
@@ -701,7 +778,7 @@ const DOCS = [
   { id: 'w2-2025', group: 'Income', name: 'W-2 transcript · 2025', source: 'TaxStatus (IRS transcript)', rec: 'Oct 3', cond: 'P2', fields: [['Employer', 'Kaiser Permanente', 'ok'], ['Wages (box 1)', '$131,200.00', 'ok']] },
   { id: 'w2-2024', group: 'Income', name: 'W-2 transcript · 2024', source: 'TaxStatus (IRS transcript)', rec: 'Oct 3', cond: 'P2', fields: [['Employer', 'Kaiser Permanente', 'ok'], ['Wages (box 1)', '$128,400.00', 'ok']] },
   { id: 'bank-sep', group: 'Assets', name: 'Golden 1 checking ••4471 · Sep', source: 'Plaid (digital)', rec: 'Oct 1', cond: 'P3', fields: [['Account holder', 'Maya Okafor', 'ok'], ['Statement period', 'Sep 1 – Sep 30, 2026', 'ok'], ['Ending balance', '$52,310.44', 'warn', 'Application says $48,000.00', 'bank'], ['Large deposit', '$6,500.00 on Sep 3', 'bad', 'More than 50% of monthly income'], ['Recurring payment', '$412.00 to Westlake Financial', 'bad', 'Not on application or credit report', 'westlake']],
-    tx: [['Sep 1', 'Payroll · Kaiser Permanente', '+5,069.23'], ['Sep 3', 'Mobile deposit', '+6,500.00', 1], ['Sep 5', 'Westlake Financial', '−412.00', 1], ['Sep 8', 'PG&E', '−184.62'], ['Sep 12', 'Rent · Laguna Commons', '−2,950.00'], ['Sep 15', 'Payroll · Kaiser Permanente', '+5,069.23'], ['Sep 22', 'Toyota Motor Credit', '−398.00'], ['Sep 29', 'Payroll · Kaiser Permanente', '+5,069.23']] },
+    tx: [['Sep 1', 'Payroll · Kaiser Permanente', '+5,069.23'], ['Sep 3', 'Mobile deposit', '+6,500.00', 3], ['Sep 5', 'Westlake Financial', '−412.00', 4], ['Sep 8', 'PG&E', '−184.62'], ['Sep 12', 'Rent · Laguna Commons', '−2,950.00'], ['Sep 15', 'Payroll · Kaiser Permanente', '+5,069.23'], ['Sep 22', 'Toyota Motor Credit', '−398.00'], ['Sep 29', 'Payroll · Kaiser Permanente', '+5,069.23']] },
   { id: 'bank-aug', group: 'Assets', name: 'Golden 1 checking ••4471 · Aug', source: 'Plaid (digital)', rec: 'Oct 1', cond: 'P3', fields: [['Ending balance', '$41,786.10', 'ok'], ['Recurring payment', '$412.00 to Westlake Financial', 'bad', 'Same payment in August', 'westlake']] },
   { id: 'gift', group: 'Assets', name: 'Gift letter', source: 'Generated by Keystone · e-sign', rec: 'Sent Oct 8', status: 'Awaiting signature', cond: 'P5', fields: [['Donor', 'Adaeze Okafor (mother)', 'ok'], ['Amount', '$20,000.00', 'ok'], ['Borrower signed', 'Oct 8', 'ok'], ['Donor signed', 'Pending', 'warn', 'Reminder sent Oct 10']] },
   { id: 'credit', group: 'Credit', name: 'Tri-merge credit report', source: 'Credit vendor', rec: 'Sep 29', fields: [['Scores (EQ / EX / TU)', '738 / 742 / 751', 'ok'], ['Middle score', '742', 'ok'], ['Accounts reporting', '5', 'warn', 'Application lists 4'], ['Inquiries, last 90 days', '2', 'warn', 'Inquiry letter generated'], ['Other address, last 2 years', '220 W Pine St, Lodi', 'warn', 'Address letter generated']] },
@@ -743,9 +820,9 @@ function dti() {
 }
 const openMismatches = () => DATA.filter(d => d.status === 'mismatch').length;
 const statedLeft = () => DATA.filter(d => d.status === 'stated' || d.status === 'mismatch').length;
-const draftConds = () => CONDS.filter(c => c.status === 'Added').length;
+const draftConds = () => CONDS.filter(c => c.status === 'Open' && c.stage === 'new').length;
 const DONE_ST = ['Cleared', 'Waived'];
-const openUW = () => CONDS.filter(c => c.list === 'uw' && !DONE_ST.includes(c.status) && c.timing === 'Prior to docs').length;
+const openUW = () => openIn('PTA', 'PTD').length;
 
 function runChecks() {
   const c = cdDates(), t = tenPct(), z = zeroViolations();
@@ -951,6 +1028,7 @@ function renderLoan() {
       <div>
         <div class="row"><h1 class="loan-title">${LOAN.borrower}</h1><span class="mono muted">${LOAN.id}</span></div>
         <div class="muted">${LOAN.address} · ${LOAN.county}</div>
+        <button class="btn sum-btn" data-lt="sum"><span aria-hidden="true">▤</span> Review loan summary <span class="sum-sub">1008 · status · ${CONDS.filter(c => c.status === 'Open').length} open conditions</span></button>
       </div>
       <div class="trust">
         ${fails ? chip('bad', `${fails} compliance issue${fails > 1 ? 's' : ''}`) : chip('ok', 'No blocking compliance issues')}
@@ -963,7 +1041,7 @@ function renderLoan() {
       <div class="status-line">
         <span>Milestone: <span class="status-now">${msName}</span></span>
         <span class="muted">Owner: ${state.ms === 6 ? 'Processor (LO can help)' : OWNER[state.ms]}</span>
-        <span class="row" style="gap:8px">${milestoneActions()}</span>
+        <span class="row" style="gap:8px">${milestoneActions()}<button class="btn sm" data-lt="open" title="Generate and download the approval letter">Approval letter</button></span>
       </div>
     </div>
   </section>
@@ -975,7 +1053,9 @@ function renderLoan() {
     </nav>
     <div class="workspace ${state.split ? 'split' : ''}"><section style="min-width:0">${screen}</section>${state.split ? renderDocPanel() : ''}</div>
   </div>
-  ${state.alertsOpen ? renderAlerts() : ''}`;
+  ${state.alertsOpen ? renderAlerts() : ''}
+  ${state.letterOpen ? renderLetter() : ''}
+  ${state.summaryOpen ? renderSummary() : ''}`;
 }
 
 // ---------- loan header profile ----------
@@ -986,7 +1066,7 @@ const PROFILE_OPTS = {
   category: ['Agency', 'Government', 'Jumbo', 'Non-QM'],
   investor: ['Fannie Mae', 'Freddie Mac', 'Deephaven', 'Angel Oak', 'Verus', 'Chase', 'Wells Fargo', 'Other'],
   docType: ['Full doc', 'Alt doc', 'DSCR'],
-  altDoc: ['Bank statement', '1099', 'Asset depletion', 'Other'],
+  altDoc: ['12M Bank Statement', '24M Bank Statement', '1099', 'Asset depletion', 'Other'],
   incomeType: ['Wage earner', 'Self-employed', 'Retired / fixed income', 'Other'],
   propertyType: ['Single family (detached)', 'Attached single family', 'PUD', 'Condo', '2–4 units', 'Manufactured'],
   occupancy: ['Primary residence', 'Second home', 'Investment'],
@@ -1007,7 +1087,7 @@ function profileWarnings() {
 }
 function loanProfile() {
   const L = LOAN, d = dti(), ed = state.editProfile;
-  const estValue = 655000, ltv = L.amount / Math.min(L.price, estValue) * 100;
+  const estValue = 655000, lt = ltvCalc(), rl = ratioLine();
   const sel = k => `<select id="pf-${k}" data-profile="${k}" aria-label="${k}">${k === 'refiType' || k === 'altDoc' ? '<option value="">Choose…</option>' : ''}${PROFILE_OPTS[k].map(o => `<option ${o === L[k] ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
   const f = (label, val, key) => `<div class="pf"><span>${label}</span>${ed && key ? sel(key) : `<b>${val || '—'}</b>`}</div>`;
   const purposeVal = L.purpose === 'Refinance' ? `Refinance${L.refiType ? ' · ' + L.refiType : ''}` : L.purpose;
@@ -1018,8 +1098,8 @@ function loanProfile() {
       ${f('Est. value', money(estValue) + ' <span class="small muted">appraisal</span>')}
       ${f('Purchase price', money(L.price))}
       ${f('Loan amount', money(L.amount))}
-      ${f('LTV / CLTV', ltv.toFixed(1) + '% / ' + ltv.toFixed(1) + '%')}
-      ${f('DTI', d.front.toFixed(1) + '% / ' + d.back.toFixed(1) + '%')}
+      ${f('LTV / CLTV', lt.ltv.toFixed(1) + '% / ' + lt.cltv.toFixed(1) + '%')}
+      ${f(rl[0] === 'DSCR' ? 'DSCR' : 'DTI', rl[1])}
       ${f('Credit score', '742')}
       ${f('Rate', L.rate.toFixed(3) + '%')}
       ${f('Lock expires', fmtDate(parseDate(L.lockExp)))}
@@ -1029,6 +1109,7 @@ function loanProfile() {
       ${f('Loan purpose', purposeVal, 'purpose')}
       ${ed && L.purpose === 'Refinance' ? f('Refinance type', L.refiType, 'refiType') : ''}
       ${f('Loan type', L.loanType, 'loanType')}
+      ${ed ? '' : f('Program', programName())}
       ${f('Loan category', L.category, 'category')}
       ${f('Investor', L.investor, 'investor')}
       ${f('Documentation', docVal, 'docType')}
@@ -1056,7 +1137,7 @@ function readiness() {
   const fx = fixAlerts();
   fx.forEach(a => r.push({ w: 3, done: false, label: a.title, act: 'alerts', cat: 'Data' }));
   for (let i = 0; i < Math.max(0, INIT_FIX - fx.length); i++) r.push({ w: 3, done: true });
-  CONDS.filter(c => c.timing !== 'Prior to funding').forEach(c => r.push({ w: 4, done: DONE_ST.includes(c.status), label: c.status === 'Added' ? `Validate condition: ${c.title}` : `Clear condition: ${c.title}`, go: 'conditions', cat: 'Conditions', role: c.status === 'Added' ? 'Underwriter' : c.signoff }));
+  CONDS.filter(c => c.cat === 'PTA' || c.cat === 'PTD').forEach(c => r.push({ w: 4, done: DONE_ST.includes(c.status), label: c.stage === 'new' && c.status === 'Open' ? `Validate condition: ${c.title}` : `Clear condition: ${c.title}`, go: 'conditions', cat: 'Conditions', role: c.stage === 'new' && c.status === 'Open' ? 'Underwriter' : c.signoff === 'Closer/Funder' ? 'Closer' : c.signoff }));
   ['Loan officer', 'Disclosure desk', 'Processor', 'Underwriter'].forEach(role => wfFor(role).steps.forEach(st => r.push({ w: 2, done: stepDone(st), label: st.t, go: st.go || ROLE_TAB[role], cat: role, role })));
   ORDERS.filter(o => o[3] !== 'Scheduled').forEach(o => r.push({ w: 2, done: o[3] === 'Received', label: `Receive ${o[0]}`, go: 'orders', cat: 'Orders' }));
   runChecks().forEach(c => r.push({ w: 1, done: c.res !== 'bad', label: `Resolve: ${c.name}`, go: 'compliance', cat: 'Compliance' }));
@@ -1076,7 +1157,7 @@ function fileBadges() {
     ['Disclosed on time', true, 'Loan Estimate sent 1 day after application'],
     ['Digital-first file', docsD / docsT >= 0.9, `${docsD} of ${docsT} documents received digitally`],
     ['Zero data gaps', fixAlerts().length === 0, 'Application matches verified data'],
-    ['Conditions clear', CONDS.filter(c => c.timing !== 'Prior to funding' && !DONE_ST.includes(c.status)).length === 0, 'Every pre-closing condition cleared or waived'],
+    ['Conditions clear', openIn('PTA', 'PTD').length === 0, 'Every prior-to-approval and prior-to-docs condition cleared or waived'],
     ['Compliance clean', !runChecks().some(c => c.res === 'bad'), 'No blocking compliance findings'],
     ['Clear to close', state.decision === 'Final approved' || state.ms >= 7, 'Final approval issued'],
   ];
@@ -1106,7 +1187,7 @@ function neededNow() {
   const wf = WORKFLOWS[owner];
   if (wf) wf.steps.filter(st => !stepDone(st)).forEach(st => items.push({ t: st.t, who: owner, go: st.go || ROLE_TAB[owner] }));
   if (fixAlerts().length) items.push({ t: `Fix ${fixAlerts().length} data gaps on the application`, who: 'Processor or LO', act: 'alerts' });
-  if (state.ms >= 6 && state.decision !== 'Final approved') CONDS.filter(c => c.list === 'uw' && !DONE_ST.includes(c.status) && c.timing === 'Prior to docs').forEach(c => items.push({ t: c.title, who: c.assigned, go: 'conditions' }));
+  if (state.ms >= 6 && state.decision !== 'Final approved') openIn('PTD').forEach(c => items.push({ t: c.title, who: ownerOf(c), go: 'conditions' }));
   return items;
 }
 function journey() {
@@ -1258,9 +1339,9 @@ function milestoneActions() {
   const role = roleNow();
   if (state.ms === 5) {
     if (baseRole(role) !== 'Underwriter') return `<span class="small muted">Waiting on underwriter decision.</span>`;
-    const blockFinal = openUW() > 0;
-    return `<button class="btn sm primary" data-act="decide" data-v="Conditionally approved">Conditionally approve</button>
-      <button class="btn sm" data-act="decide" data-v="Final approved" ${blockFinal ? 'disabled title="Prior-to-docs conditions are still open"' : ''}>Final approve</button>
+    const blockFinal = openUW() > 0, blockCond = openIn('PTA').length > 0;
+    return `<button class="btn sm primary" data-act="decide" data-v="Conditionally approved" ${blockCond ? 'disabled title="Prior-to-approval conditions are still open"' : ''}>Conditionally approve</button>
+      <button class="btn sm" data-act="decide" data-v="Final approved" ${blockFinal ? 'disabled title="Prior-to-approval or prior-to-docs conditions are still open"' : ''}>Final approve</button>
       <button class="btn sm danger" data-act="decide" data-v="Suspended">Suspend</button>`;
   }
   if (state.ms === 6) {
@@ -1472,7 +1553,7 @@ function tabAssets() {
     ${table(['Item', 'Amount'], [['Down payment (20%)', '$130,000.00'], ['Closing costs, prepaids, escrow', '$27,610.00'], ['Seller credit', '−$9,750.00'], ['<b>Total funds to close</b>', '<b>$147,860.00</b>']], true)}
     <div class="card"><div class="an-head"><h3>Findings</h3></div><ul class="findings">
       ${finding('ok', 'Funds to close covered. Gift counted once the donor signs.')}
-      ${finding('warn', 'Large deposit: $6,500 on Sep 3 is more than 50% of monthly income. Needs explanation and source.', '<button class="btn sm" data-doc="bank-sep">See deposit</button>')}
+      ${finding('warn', 'Large deposit: $6,500 on Sep 3 is more than 50% of monthly income. Needs explanation and source.', '<button class="btn sm" data-doc="bank-sep" data-focus="3">See deposit</button>')}
       ${finding(state.undisclosedConfirmed ? 'ok' : 'bad', state.undisclosedConfirmed
         ? 'Westlake Financial $412/mo added to liabilities. Rerun DU.'
         : `Recurring <b class="num">$412/mo</b> payment to Westlake Financial (auto lender) appears 3 months in a row. Not on application or credit report. If it is a debt, DTI rises to <b class="num">${d.ifAdded.toFixed(1)}%</b>.`,
@@ -1534,7 +1615,7 @@ function tabRole(role) {
       ${panel('Application completeness (TRID)', 'All 6 items received Sep 29', `<ul class="check-list">${['Name', 'Income', 'Social Security number (credit)', 'Property address', 'Estimated property value', 'Loan amount'].map(x => `<li><span class="mark ok">✓</span><span>${x}</span><span></span></li>`).join('')}</ul>`)}
     </div>`,
     Processor: () => `<div class="grid-2">
-      ${panel('Conditions assigned to processor', '', `<ul class="check-list">${CONDS.filter(x => x.assigned === 'Processor' || (x.assigned === 'Borrower' && x.signoff === 'Processor')).map(x => `<li><span class="mark ${DONE_ST.includes(x.status) ? 'ok' : 'warn'}">${DONE_ST.includes(x.status) ? '✓' : '!'}</span><span>${x.title}</span><span class="chip ${COND_ST[x.status][0]}">${x.status}</span></li>`).join('')}</ul>`)}
+      ${panel('Conditions assigned to processor', '', `<ul class="check-list">${CONDS.filter(x => ownerOf(x) === 'Processor' || x.signoff === 'Processor').map(x => `<li><span class="mark ${DONE_ST.includes(x.status) ? 'ok' : 'warn'}">${DONE_ST.includes(x.status) ? '✓' : '!'}</span><span><span class="cat-tag">${x.cat}</span> ${x.title}</span>${condChip(x)}</li>`).join('')}</ul>`)}
       ${panel('Orders outstanding', '', `<ul class="check-list">${ORDERS.filter(o => o[3] !== 'Received').map(o => `<li><span class="mark pend">·</span><span>${o[0]}</span><span class="small muted">${o[4]}</span></li>`).join('')}</ul>`)}
     </div>`,
     Underwriter: () => `<div class="card"><div class="an-head"><h3>1008 summary and recommendation</h3>${chip('warn', 'Conditionally eligible')}</div>
@@ -1558,7 +1639,7 @@ function tabRole(role) {
     'Post-closer': () => `<div class="card pad stack"><b>Post-close: audit, trailing documents, investor delivery</b><div class="small muted">Investor: ${LOAN.investor}. Package and delivery live on the Post-close and delivery screen.</div><div><button class="btn sm" data-goto="delivery">Open post-close and delivery</button></div></div>`,
     Funder: () => `<div class="grid-2">
       ${panel('Wire calculation', 'Estimate; final after docs back', table(['Item', 'Amount'], [['Loan amount', money(LOAN.amount, 2)], ['Lender fees withheld (underwriting, processing)', '−$1,890.00'], ['<b>Net wire to closing agent</b>', '<b>' + money(LOAN.amount - 1890, 2) + '</b>']], true))}
-      ${panel('Prior-to-funding conditions', '', `<ul class="check-list">${CONDS.filter(x => x.timing === 'Prior to funding').map(x => `<li><span class="mark ${DONE_ST.includes(x.status) ? 'ok' : 'warn'}">${DONE_ST.includes(x.status) ? '✓' : '!'}</span><span>${x.title}</span><span class="chip ${COND_ST[x.status][0]}">${x.status}</span></li>`).join('')}</ul><div class="small muted">Wire request opens at the In funding milestone.</div>`)}
+      ${panel('Prior-to-funding conditions', '', `<ul class="check-list">${CONDS.filter(x => x.cat === 'PTF').map(x => `<li><span class="mark ${DONE_ST.includes(x.status) ? 'ok' : 'warn'}">${DONE_ST.includes(x.status) ? '✓' : '!'}</span><span>${x.title}</span>${condChip(x)}</li>`).join('')}</ul><div class="small muted">Wire request opens at the In funding milestone.</div>`)}
     </div>`,
   };
   return `<div class="stack">
@@ -1571,51 +1652,156 @@ function tabRole(role) {
 }
 
 const COND_ST = {
-  Added: ['plain', 'New condition on the file. Underwriter validates before it goes out.'],
-  Open: ['warn', 'Waiting on the assigned person or document.'],
-  Satisfied: ['info', 'Document or answer received. Waiting for sign-off.'],
+  Open: ['warn', 'Still needed. Waiting on the owner or a document.'],
   Cleared: ['ok', 'Signed off by the authorized role.'],
   Waived: ['neutral', 'Not required. Waived by the underwriter, with a reason.'],
 };
+const COND_STAGE = {
+  new: ['New · awaiting underwriter review', 'The rules engine wrote it. Hidden from the borrower portal until the underwriter validates it.'],
+  requested: ['Requested', 'Sent to the person or company who provides it.'],
+  received: ['Received · needs sign-off', 'Document or answer is in. Waiting for the sign-off role to clear it.'],
+};
+function condChip(c) {
+  const st = COND_ST[c.status];
+  return `<span class="chip ${st[0]}" title="${st[1]}">${c.status}</span>${c.status === 'Open' && c.stage ? `<div class="note" title="${COND_STAGE[c.stage][1]}">${COND_STAGE[c.stage][0]}</div>` : ''}`;
+}
 const WAIVE_REASONS = ['Not required by AUS findings', 'Covered by another document', 'Compensating factors documented'];
-function canSatisfy(c, role) { return role === c.assigned || (c.assigned === 'Borrower' && (role === 'Processor' || role === 'Loan officer')) || role === c.signoff; }
+function canSatisfy(c, role) { return isRole(role, ownerOf(c)) || isRole(role, c.signoff) || (c.from === 'Borrower' && ['Processor', 'Loan officer'].includes(baseRole(role))); }
 function condAction(c, role) {
+  const uw = baseRole(role) === 'Underwriter';
   if (state.waiving === c.id) return `<div class="row" style="gap:6px"><select id="waive-${c.id}" aria-label="Waive reason">${WAIVE_REASONS.map(r => `<option>${r}</option>`).join('')}</select><button class="btn sm primary" data-act="waive" data-id="${c.id}">Waive</button><button class="btn sm" data-act="waiveCancel">Cancel</button></div>`;
-  const waive = role === 'Underwriter' && !DONE_ST.includes(c.status) ? `<button class="btn sm" data-act="waiveStart" data-id="${c.id}">Waive</button>` : '';
-  if (c.status === 'Added') return role === 'Underwriter' ? `<span class="row" style="gap:6px"><button class="btn sm" data-act="release" data-id="${c.id}">Validate</button>${waive}</span>` : '<span class="small muted">Awaiting underwriter</span>';
-  if (c.status === 'Open') return `<span class="row" style="gap:6px"><button class="btn sm" data-act="satisfy" data-id="${c.id}" ${canSatisfy(c, role) ? '' : `disabled title="Assigned to ${c.assigned}"`}>Mark satisfied</button>${waive}</span>`;
-  if (c.status === 'Satisfied') return `<span class="row" style="gap:6px"><button class="btn sm primary" data-act="clear" data-id="${c.id}" ${role === c.signoff ? '' : `disabled title="Sign-off belongs to ${c.signoff}"`}>Clear</button>${waive}</span>`;
-  return c.by ? `<span class="small muted">${/^(Cleared|Waived)/.test(c.by) ? c.by : 'Cleared via ' + c.by}</span>` : '';
+  const waive = uw && c.status === 'Open' ? `<button class="btn sm" data-act="waiveStart" data-id="${c.id}">Waive</button>` : '';
+  if (c.status === 'Open' && c.stage === 'new') return uw ? `<span class="row" style="gap:6px"><button class="btn sm" data-act="release" data-id="${c.id}">Validate</button>${waive}</span>` : '<span class="small muted">Awaiting underwriter</span>';
+  if (c.status === 'Open' && c.stage === 'received') return `<span class="row" style="gap:6px"><button class="btn sm primary" data-act="clear" data-id="${c.id}" ${isRole(role, c.signoff) ? '' : `disabled title="Sign-off belongs to ${c.signoff}"`}>Clear</button>${waive}</span>`;
+  if (c.status === 'Open') return `<span class="row" style="gap:6px"><button class="btn sm" data-act="satisfy" data-id="${c.id}" ${canSatisfy(c, role) ? '' : `disabled title="Owned by ${ownerOf(c)}"`}>Mark received</button>${waive}</span>`;
+  return c.by ? `<span class="small muted">${c.by}</span>` : '';
 }
 function tabConditions() {
-  const role = roleNow();
-  const list = CONDS.filter(c => c.list === state.condTab);
-  const roles = ['Loan officer', 'Processor', 'Underwriter', 'Closer', 'Funder', 'QA'];
-  const counts = Object.keys(COND_ST).map(k => [k, list.filter(c => c.status === k).length]);
+  const role = roleNow(), uw = baseRole(role) === 'Underwriter';
+  const v = state.condView, cf = state.condCat;
+  const inView = c => v === 'all' || (v === 'open' ? c.status === 'Open' : c.status !== 'Open');
+  const list = CONDS.filter(c => inView(c) && (cf === 'All' || c.cat === cf));
+  const openN = CONDS.filter(c => c.status === 'Open').length, doneN = CONDS.length - openN;
+  const signoffs = ['Loan officer', 'Processor', 'Underwriter', 'Closer/Funder'];
+  const alerts = allAlerts().length;
+  const row = c => `<tr class="${c.stage === 'new' && c.status === 'Open' ? 'flag' : ''}">
+        <td><span class="cat-tag" title="${COND_CATS[c.cat][0]}">${c.cat}</span></td>
+        <td><b>${c.title}</b><div class="note">${c.type} · from ${c.from}${c.generated ? ' · letter generated for e-sign' : ''}${c.note ? ' · ' + c.note : ''}${c.waivedReason ? ' · waived: ' + c.waivedReason : ''}${c.from === 'Borrower' && c.status === 'Open' ? (c.released ? ' · in borrower portal' : ' · hidden from portal') : ''}</div>${c.doc ? `<button class="linkbtn small" data-doc="${c.doc}" ${c.docf !== undefined ? `data-focus="${c.docf}"` : ''}>View document</button>` : ''}</td>
+        <td class="small"><b>${ownerOf(c)}</b></td>
+        <td>${uw && c.status === 'Open'
+          ? `<select data-act="signoff" data-id="${c.id}" aria-label="Sign-off role for ${c.id}">${signoffs.map(r => `<option ${r === c.signoff ? 'selected' : ''}>${r}</option>`).join('')}</select>`
+          : `<span class="small">${c.signoff}</span>`}</td>
+        <td>${condChip(c)}</td>
+        <td>${condAction(c, role)}</td>
+      </tr>`;
+  const cats = Object.keys(COND_CATS).filter(k => list.some(c => c.cat === k));
   return `<div class="stack">
     <div class="section-h">
-      <div class="subtabs" role="group" aria-label="Condition list">
-        <button data-act="condtab" data-v="pre" aria-pressed="${state.condTab === 'pre'}">Preliminary (${CONDS.filter(c => c.list === 'pre').length})</button>
-        <button data-act="condtab" data-v="uw" aria-pressed="${state.condTab === 'uw'}">Underwriting (${CONDS.filter(c => c.list === 'uw').length})</button>
-      </div>
-      <span class="small muted">Viewing as <b>${role}</b>. Only the sign-off role can clear. Only the underwriter can waive.</span>
+      <h2>Conditions</h2>
+      <div class="row" style="gap:8px"><span class="small muted">Viewing as <b>${role}</b></span><button class="btn sm primary" data-lt="open">Approval letter</button></div>
     </div>
-    <div class="row" style="gap:8px">${counts.map(([k, n]) => `<span class="chip ${COND_ST[k][0]}" title="${COND_ST[k][1]}">${k} · ${n}</span>`).join('')}<span class="small muted">Added → Open → Satisfied → Cleared, or Waived</span></div>
-    ${state.condTab === 'uw' && draftConds() ? `<div class="banner"><div><b>${draftConds()} new conditions are not visible to the borrower yet</b><span class="small">Validate each one to open it and release it to the borrower portal and the assigned person.</span></div>${role === 'Underwriter' ? `<button class="btn sm primary" data-act="releaseAll" style="margin-left:auto">Validate all ${draftConds()}</button>` : ''}</div>` : ''}
-    <div class="card tbl"><table>
-      <thead><tr><th>Condition</th><th>Timing</th><th>Assigned to</th><th>Sign-off by</th><th>Status</th><th></th></tr></thead>
-      <tbody>${list.map(c => `<tr class="${c.status === 'Added' ? 'flag' : ''}">
-        <td><b>${c.title}</b><div class="note">${c.source}${c.generated ? ' · document generated for e-sign' : ''}${c.note ? ' · ' + c.note : ''}${c.waivedReason ? ' · waived: ' + c.waivedReason : ''}${c.list === 'uw' ? (c.released ? ' · in portal' : ' · hidden from portal') : ''}</div></td>
-        <td class="small">${c.timing}</td>
-        <td class="small">${c.assigned}</td>
-        <td>${role === 'Underwriter' && c.list === 'uw' && !DONE_ST.includes(c.status)
-          ? `<select data-act="signoff" data-id="${c.id}" aria-label="Sign-off role for ${c.id}">${roles.map(r => `<option ${r === c.signoff ? 'selected' : ''}>${r}</option>`).join('')}</select>`
-          : `<span class="small">${c.signoff}</span>`}</td>
-        <td><span class="chip ${COND_ST[c.status][0]}" title="${COND_ST[c.status][1]}">${c.status}</span></td>
-        <td>${condAction(c, role)}</td>
-      </tr>`).join('')}</tbody>
+    <div class="cat-grid">
+      ${['All', ...Object.keys(COND_CATS)].map(k => { const all = k === 'All' ? CONDS : CONDS.filter(c => c.cat === k); const o = all.filter(c => c.status === 'Open').length;
+        return `<button class="cat-card" data-act="condcat" data-v="${k}" aria-pressed="${cf === k}"><span class="cat-k">${k === 'All' ? 'All' : k}</span><span class="cat-n">${o} open</span><span class="small muted">${k === 'All' ? `${all.length} conditions` : COND_CATS[k][0]}</span>${o === 0 ? '<span class="cat-done">✓ clear</span>' : ''}</button>`; }).join('')}
+    </div>
+    <div class="section-h">
+      <div class="subtabs" role="group" aria-label="Which conditions">
+        <button data-act="condview" data-v="open" aria-pressed="${v === 'open'}">Outstanding (${openN})</button>
+        <button data-act="condview" data-v="done" aria-pressed="${v === 'done'}">Cleared and waived (${doneN})</button>
+        <button data-act="condview" data-v="all" aria-pressed="${v === 'all'}">All (${CONDS.length})</button>
+      </div>
+      ${alerts ? `<button class="btn sm" data-act="alerts">${BELL} ${alerts} alert${alerts > 1 ? 's' : ''} on this file</button>` : ''}
+    </div>
+    ${draftConds() && v !== 'done' ? `<div class="banner"><div><b>${draftConds()} new conditions are not visible to the borrower yet</b><span class="small">The underwriter validates each one to release it to the borrower portal and its owner.</span></div>${uw ? `<button class="btn sm primary" data-act="releaseAll" style="margin-left:auto">Validate all ${draftConds()}</button>` : ''}</div>` : ''}
+    <div class="card tbl"><table class="cond-tbl">
+      <thead><tr><th>Cat.</th><th>Condition</th><th>Owner</th><th>Clears it</th><th>Status</th><th></th></tr></thead>
+      <tbody>${cats.map(k => `<tr class="grp-row"><td colspan="6"><b>${k} · ${COND_CATS[k][0]}</b> <span class="muted">${COND_CATS[k][1]}</span></td></tr>${list.filter(c => c.cat === k).map(row).join('')}`).join('') || `<tr><td colspan="6" class="muted">${v === 'open' ? 'Nothing outstanding here.' : 'Nothing cleared or waived here yet.'}</td></tr>`}</tbody>
     </table></div>
+    <div class="small muted legend">The owner follows the condition type. Borrower documents, explanations, third-party documents and verifications: <b>Processor</b>. Application, disclosures and purchase contract: <b>Loan officer</b>. Underwriting reviews: <b>Underwriter</b>. Insurance, title, closing, funding and shipping: <b>Closer/Funder</b>. Only the sign-off role can clear. Only the underwriter can waive.</div>
   </div>`;
+}
+
+// ---------- approval letter ----------
+// Every number comes from the same loan file the header and pipeline use.
+function ltvCalc() { const v = Math.min(LOAN.price, 655000); const l = LOAN.amount / v * 100; return { value: v, ltv: l, cltv: (LOAN.amount + (LOAN.secondLien || 0)) / v * 100 }; }
+function programName() {
+  const L = LOAN;
+  if (L.purpose === 'HELOC') return 'HELOC';
+  if (L.category === 'Non-QM') return L.docType === 'DSCR' ? 'NQM - DSCR' : L.docType === 'Alt doc' ? `NQM - ${L.altDoc || 'Alt doc'}` : 'NQM - Full doc';
+  if (L.category === 'Jumbo') return 'Jumbo';
+  return L.loanType;
+}
+function housingPmt() { return pAndI + LOAN.taxes + LOAN.hoi + LOAN.hoa; }
+function ratioLine() {
+  if (LOAN.docType === 'DSCR') { const d = LOAN.marketRent / housingPmt(); return ['DSCR', d.toFixed(2), `Market rent ${money(LOAN.marketRent)} ÷ PITIA ${money(housingPmt(), 2)}`]; }
+  const d = dti(); return ['DTI (front / back)', `${d.front.toFixed(1)}% / ${d.back.toFixed(1)}%`, `Qualifying income ${money(LOAN.income, 2)}/mo`];
+}
+function approvalStatus() {
+  if (state.ms >= 7) return { key: 'final', label: 'Final approval · clear to close', ok: true };
+  if (state.ms === 6 && state.decision === 'Final approved') return { key: 'final', label: 'Final approval · clear to close', ok: true };
+  if (state.ms === 6 && state.decision === 'Conditionally approved') return { key: 'cond', label: 'Conditionally approved', ok: true };
+  if (state.ms === 6 && state.decision === 'Suspended') return { key: 'susp', label: 'Suspended', ok: false };
+  return { key: 'none', label: `Not yet approved · ${mayaMs()}`, ok: false };
+}
+const esc = t => String(t).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+function letterBody() {
+  const L = LOAN, st = approvalStatus(), lt = ltvCalc(), r = ratioLine(), uw = PEOPLE.Underwriter;
+  const issued = state.msDates[6] ? state.msDates[6][0] : now();
+  const purpose = L.purpose === 'Refinance' ? `Refinance${L.refiType ? ' · ' + L.refiType : ''}` : L.purpose;
+  const rows = [
+    ['Loan status', st.label], ['Current milestone', mayaMs()],
+    ['Borrower', L.borrower], ['Subject property', L.address], ['Loan number', L.id],
+    ['Loan amount', money(L.amount)], ['Loan purpose', purpose], ['Loan type', programName()],
+    ['Property type', `${L.propertyType} · ${L.units} unit`], ['Occupancy', L.occupancy],
+    ['LTV / CLTV', `${lt.ltv.toFixed(1)}% / ${lt.cltv.toFixed(1)}%`], [r[0], r[1]],
+    [L.purpose === 'Purchase' ? 'Purchase price / appraised value' : 'Appraised value', L.purpose === 'Purchase' ? `${money(L.price)} / ${money(655000)}` : money(655000)],
+    ['Note rate / term', `${L.rate.toFixed(3)}% · ${L.term / 12}-year fixed`], ['Rate lock expires', fmtLong(parseDate(L.lockExp))],
+    ['Investor', L.investor], ['Estimated closing', fmtLong(parseDate(state.closeDate))],
+  ];
+  const open = CONDS.filter(c => c.status === 'Open'), done = CONDS.filter(c => c.status !== 'Open');
+  const head = st.key === 'final' ? 'Final approval' : st.key === 'cond' ? 'Conditional approval' : st.key === 'susp' ? 'Notice of suspension' : 'Loan status letter';
+  return `<div class="lt-top"><div class="lt-brand"><span class="lt-mark">K</span><div><b>Summit Ridge Bank</b><div>Mortgage lending · powered by Keystone</div></div></div><div class="lt-meta">${esc(issued)}<br>${esc(L.id)}</div></div>
+    ${st.ok ? '' : `<div class="lt-draft">${st.key === 'susp' ? 'This loan is suspended. This is not an approval.' : 'Draft · this loan has not been approved yet. This is not an approval.'}</div>`}
+    <h1 class="lt-h">${head}</h1>
+    <p>Dear ${esc(L.borrower)},</p>
+    <p>${st.key === 'final' ? 'Your loan has received final approval and is clear to close, based on the terms below.' : st.key === 'cond' ? 'Your loan is approved, subject to the conditions listed below. Approval is based on the information in your file today; changes to income, debts, assets or the property may change it.' : st.key === 'susp' ? 'Underwriting has suspended your loan until the items below are resolved.' : 'Here is where your loan stands today. An approval letter will follow once underwriting issues a decision.'}</p>
+    <table class="lt-tbl"><tbody>${rows.map(x => `<tr><th>${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join('')}</tbody></table>
+    <h2 class="lt-h2">Outstanding conditions (${open.length})</h2>
+    ${Object.keys(COND_CATS).map(k => { const o = open.filter(c => c.cat === k); return o.length ? `<h3 class="lt-h3">${k} · ${COND_CATS[k][0]}</h3><ol class="lt-list">${o.map(c => `<li>${esc(c.title)} <span class="lt-own">Owner: ${esc(ownerOf(c))}</span></li>`).join('')}</ol>` : ''; }).join('') || '<p>None. All conditions are cleared or waived.</p>'}
+    <p class="lt-small">${done.length} condition${done.length === 1 ? '' : 's'} cleared or waived. Valid while the rate lock is in effect and the file has no material change.</p>
+    <div class="lt-sign"><div><span class="lt-line"></span>${esc(uw)}, Underwriter</div><div><span class="lt-line"></span>${esc(PEOPLE['Loan officer'])}, Loan officer · NMLS #1849302</div></div>
+    <p class="lt-small">Sample letter from the Keystone prototype. Names and numbers are illustrative. This is not a commitment to lend.</p>`;
+}
+const LETTER_CSS = `.lt-sheet{font-family:"Public Sans",Arial,sans-serif;color:#1d2420;background:#fff;max-width:760px;margin:0 auto;padding:40px 44px;font-size:13px;line-height:1.5}.lt-top{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #1F5F4A;padding-bottom:12px}.lt-brand{display:flex;gap:10px;align-items:center}.lt-brand div div{color:#5b665f;font-size:12px}.lt-mark{width:34px;height:34px;border-radius:7px;background:#1F5F4A;color:#fff;display:grid;place-items:center;font-weight:700;font-family:"Schibsted Grotesk",Arial,sans-serif}.lt-meta{text-align:right;color:#5b665f;font-size:12px;font-family:"IBM Plex Mono",monospace}.lt-h{font-family:"Schibsted Grotesk",Arial,sans-serif;font-size:24px;margin:18px 0 8px;color:#0F3A2C}.lt-h2{font-family:"Schibsted Grotesk",Arial,sans-serif;font-size:16px;margin:20px 0 6px;color:#0F3A2C}.lt-h3{font-size:13px;margin:10px 0 4px}.lt-tbl{width:100%;border-collapse:collapse;margin:10px 0}.lt-tbl th{text-align:left;font-weight:500;color:#5b665f;width:46%;text-transform:none;letter-spacing:0;font-size:12.5px;font-family:inherit;padding:5px 8px;border-bottom:1px solid #e3e7e4;vertical-align:top}.lt-tbl td{padding:5px 8px;border-bottom:1px solid #e3e7e4;font-weight:600;font-variant-numeric:tabular-nums}.lt-list{margin:0 0 6px;padding-left:22px}.lt-list li{margin:3px 0}.lt-own{color:#5b665f;font-size:11.5px;margin-left:6px}.lt-draft{margin-top:14px;padding:8px 12px;border:1px dashed #9A6200;background:#FBF0DC;color:#6b4500;font-weight:600;border-radius:4px}.lt-sign{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;font-size:12px}.lt-line{display:block;border-top:1px solid #1d2420;margin-bottom:4px;height:22px}.lt-small{color:#5b665f;font-size:11.5px}@media (max-width:560px){.lt-sheet{padding:22px 18px}.lt-sign{grid-template-columns:1fr}.lt-top{flex-direction:column}.lt-meta{text-align:left}}`;
+{ const st = document.createElement('style'); st.textContent = LETTER_CSS; document.head.appendChild(st); }
+function renderLetter() {
+  const st = approvalStatus();
+  return `<div class="drawer-back" data-lt="close"></div>
+  <div class="letter-modal" role="dialog" aria-label="Approval letter">
+    <div class="letter-bar"><div><b>${st.ok ? 'Approval letter' : 'Status letter (not an approval)'}</b><div class="small muted">Built from the live loan file: ${LOAN.id}</div></div>
+      <div class="row" style="gap:6px"><button class="btn sm primary" data-lt="download">Download</button><button class="btn sm" data-lt="print">Print or save as PDF</button><button class="btn sm" data-lt="close">Close</button></div></div>
+    <div class="letter-scroll"><div class="lt-sheet" id="letterSheet">${letterBody()}</div></div>
+  </div>`;
+}
+function htmlFile(title, body) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&display=swap"><style>body{margin:0;background:#f3f5f3}${LETTER_CSS}${SUM_CSS}</style></head><body>${body}</body></html>`;
+}
+async function saveHtml(name, title, body, what) {
+  const data = htmlFile(title, body), who = PEOPLE[roleNow()] + ' (' + roleNow() + ')';
+  let dl = null;
+  try { dl = window.claude && window.claude.use ? await Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 1500))]) : null; } catch (e) { dl = null; }
+  if (dl) {
+    try { await dl.save({ filename: name, data }); audit(who, `Downloaded ${what.toLowerCase()}`); toast(`${what} saved`); }
+    catch (e) { toast(e && e.code === 'declined' ? 'Download cancelled' : 'Download not available here. Use Print or save as PDF.'); }
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'text/html' })); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  audit(who, `Downloaded ${what.toLowerCase()}`); toast(`${what} downloaded`);
+}
+function downloadLetter() {
+  const ok = approvalStatus().ok;
+  saveHtml(`${ok ? 'approval' : 'status'}-letter-${LOAN.id}.html`, `${ok ? 'Approval' : 'Status'} letter · ${LOAN.id}`, `<div class="lt-sheet">${letterBody()}</div>`, ok ? 'Approval letter' : 'Status letter');
 }
 
 function tabOrders() {
@@ -1721,14 +1907,15 @@ function renderQueue() {
   const oldest = rows.reduce((m, p) => Math.max(m, p[3]), 0);
   const flagged = rows.filter(p => p[6]).length;
   return `<div class="sample">Sample pipeline for the prototype.</div>
-  <div class="section-h"><h1 style="font-size:22px">${role} pipeline</h1><span class="small muted">${role.includes('manager') ? 'All loans for the team you manage' : 'Loans where you are on the file contacts'}${ROLE_MS[role] ? ' and the milestone is your team’s to work' : ''}</span></div>
+  <div class="section-h"><div><h1 style="font-size:22px;margin:0">${role} pipeline</h1><span class="small muted">${role.includes('manager') ? 'All loans for the team you manage' : 'Loans where you are on the file contacts'}${ROLE_MS[role] ? ' and the milestone is your team’s to work' : ''}</span></div>${baseRole(role) === 'Loan officer' ? '<button class="btn primary" data-nl="open">+ Start a new loan</button>' : ''}</div>
   <div class="grid-4">
     <div class="card pad kpi"><span class="k">In my queue</span><span class="v">${rows.length}</span></div>
     <div class="card pad kpi"><span class="k">Oldest in stage</span><span class="v">${oldest} days</span></div>
     <div class="card pad kpi"><span class="k">Flagged</span><span class="v">${flagged}</span></div>
     <div class="card pad kpi"><span class="k">Closing in 7 days</span><span class="v">${rows.filter(p => p[4] !== '—' && parseDate(p[4]) - new Date(2026, 9, 12) <= 7 * 864e5).length}</span></div>
   </div>
-  ${pipeTable(rows)}`;
+  ${pipeTable(rows)}
+  ${state.newLoanOpen ? renderNewLoan() : ''}`;
 }
 function docCheck(f) {
   if (f[4] === 'westlake' && state.undisclosedConfirmed) return ['ok', 'Added as liability'];
@@ -1740,28 +1927,166 @@ function docStatus(doc) {
   const bad = doc.fields.some(f => docCheck(f)[0] !== 'ok');
   return bad ? ['warn', 'Needs review'] : ['ok', 'Verified'];
 }
+// Document snippets: a look at the page itself, with every extracted value highlighted.
+// Numbers on the highlights match the "Extracted data" rows. Amber or red means it needs a look.
+function docSnippet(doc) {
+  const m = (i, txt) => { const f = doc.fields[i]; if (!f) return txt; const c = docCheck(f)[0]; return `<mark class="hl hl-${c} ${state.docFocus === i ? 'focus' : ''}" data-docf="${i}" title="${f[0]}${docCheck(f)[1] ? ': ' + docCheck(f)[1] : ''}">${txt}<sup>${i + 1}</sup></mark>`; };
+  const v = i => m(i, doc.fields[i][1]);
+  const S = {
+    paystub: () => `<div class="sn-head"><b>${v(0)}</b><span>Earnings statement</span></div>
+      <div class="sn-grid"><span>Employee</span><b>Maya Okafor · ID 448213</b><span>Pay period</span><b>${v(1)}</b><span>Pay date</span><b>Sep 26, 2026</b></div>
+      <table class="sn-t"><thead><tr><th>Earnings</th><th>Rate</th><th>Hours</th><th class="r">This period</th><th class="r">Year to date</th></tr></thead><tbody>
+      <tr><td>Regular</td><td>63.37</td><td>80.00</td><td class="r">${v(2)}</td><td class="r">${v(3)}</td></tr>
+      <tr><td>Federal tax</td><td></td><td></td><td class="r">−612.40</td><td class="r">−11,942.18</td></tr></tbody></table>
+      <div class="sn-calc">Keystone calculation: $5,069.23 × 26 pay periods ÷ 12 = ${v(4)}</div>`,
+    'w2-2025': () => w2(2025), 'w2-2024': () => w2(2024),
+    'bank-sep': () => bank('Sep 1 – Sep 30, 2026'),
+    'bank-aug': () => `<div class="sn-head"><b>Golden 1 Credit Union</b><span>Checking ••4471 · Aug 2026</span></div>
+      <table class="sn-t"><tbody><tr><td class="mono">Aug 1</td><td>Payroll · Kaiser Permanente</td><td class="r">+5,069.23</td></tr><tr><td class="mono">Aug 5</td><td>${m(1, 'Westlake Financial')}</td><td class="r">−412.00</td></tr><tr><td class="mono">Aug 12</td><td>Rent · Laguna Commons</td><td class="r">−2,950.00</td></tr></tbody></table>
+      <div class="sn-tot">Ending balance ${v(0)}</div>`,
+    gift: () => `<div class="sn-head"><b>Gift letter</b><span>Generated by Keystone</span></div>
+      <p>I, ${v(0)}, am giving a gift of ${v(1)} to Maya Okafor toward the purchase of 4182 Larkspur Ct, Elk Grove, CA. No repayment is expected or implied, in money or in services.</p>
+      <div class="sn-grid"><span>Borrower signature</span><b>${m(2, 'Signed ' + doc.fields[2][1])}</b><span>Donor signature</span><b>${m(3, doc.fields[3][1])}</b></div>`,
+    credit: () => `<div class="sn-head"><b>Tri-merge credit report</b><span>Maya Okafor · Sep 29, 2026</span></div>
+      <div class="sn-grid"><span>Equifax / Experian / TransUnion</span><b>${v(0)}</b><span>Score used</span><b>${v(1)}</b></div>
+      <table class="sn-t"><thead><tr><th>Tradelines (${m(2, '5 reporting')})</th><th class="r">Balance</th><th class="r">Payment</th></tr></thead><tbody>${LIABS.filter(l => l.src === 'credit').map(l => `<tr><td>${l.name}</td><td class="r">${money(l.bal)}</td><td class="r">${l.credit === null ? '—' : money(l.credit)}</td></tr>`).join('')}</tbody></table>
+      <div class="sn-grid"><span>Inquiries, last 90 days</span><b>${m(3, '2 · Aug 14 Best Buy/CBNA, Sep 2 Synchrony')}</b><span>Address history</span><b>${m(4, '220 W Pine St, Lodi, CA (2024)')}</b></div>`,
+    appraisal: () => `<div class="sn-head"><b>Uniform Residential Appraisal Report</b><span>Form 1004 · effective Oct 8, 2026</span></div>
+      <div class="sn-grid"><span>Subject</span><b>4182 Larkspur Ct, Elk Grove, CA</b><span>Property type</span><b>${v(1)}</b><span>HOA dues</span><b>${v(4)}</b><span>Site area</span><b>${v(3)}</b><span>Condition / quality</span><b>${v(2)}</b></div>
+      <div class="sn-tot">Indicated value by sales comparison approach: ${v(0)}</div>`,
+    avm: () => `<div class="sn-head"><b>Clear Capital AVM</b><span>Sep 29, 2026</span></div><div class="sn-grid"><span>Estimated value</span><b>${v(0)}</b><span>Confidence score</span><b>${v(1)}</b><span>Value range</span><b>$641,000 – $683,000</b></div>`,
+    title: () => `<div class="sn-head"><b>Preliminary title report</b><span>Order 26-118204 · Oct 3, 2026</span></div>
+      <p><b>Schedule A.</b> Lot 42 of Rancho Larkspur, a ${m(0, 'planned unit development')}, County of Sacramento.</p>
+      <p><b>Schedule B.</b> 1. General and special county taxes for 2025–26: ${m(1, '$8,112.00 per year')}, first installment paid.</p>
+      <p><b>Requirements.</b> ${m(2, 'Payoff and reconveyance of the seller’s first mortgage')} recorded 2019.</p>`,
+    contract: () => `<div class="sn-head"><b>Residential purchase agreement</b><span>Executed Sep 27, 2026</span></div>
+      <p>3A. Buyer offers to purchase the property for ${v(0)}.</p><p>3B. Close of escrow: ${v(2)}.</p><p>10C. Seller to credit buyer ${v(1)} toward closing costs.</p>`,
+    le: () => `<div class="sn-head"><b>Loan Estimate</b><span>Date issued Sep 30, 2026</span></div><div class="sn-grid"><span>Delivered</span><b>${v(0)}</b><span>Presumed received</span><b>${v(1)}</b><span>Intent to proceed</span><b>${v(2)}</b></div>`,
+  };
+  function w2(y) { return `<div class="sn-head"><b>Form W-2 · ${y}</b><span>IRS wage and income transcript</span></div><div class="sn-grid"><span>Employer</span><b>${v(0)}</b><span>Employee</span><b>Maya Okafor · XXX-XX-4471</b><span>Box 1 · Wages, tips, other comp.</span><b>${v(1)}</b><span>Box 2 · Federal tax withheld</span><b>${y === 2025 ? '$19,480.00' : '$18,920.00'}</b></div>`; }
+  function bank(period) { return `<div class="sn-head"><b>Golden 1 Credit Union</b><span>Checking ••4471</span></div><div class="sn-grid"><span>Account holder</span><b>${v(0)}</b><span>Statement period</span><b>${v(1)}</b></div>
+      <table class="sn-t"><tbody>${doc.tx.map(t => `<tr><td class="mono">${t[0]}</td><td>${t[3] !== undefined ? m(t[3], t[1]) : t[1]}</td><td class="r">${t[2]}</td></tr>`).join('')}</tbody></table><div class="sn-tot">Ending balance ${v(2)}</div>`; }
+  return S[doc.id] ? S[doc.id]() : `<table class="sn-t"><tbody>${doc.fields.map((f, i) => `<tr><td class="muted">${f[0]}</td><td>${v(i)}</td></tr>`).join('')}</tbody></table>`;
+}
+function alertFocus(id, docId) {
+  const doc = DOCS.find(d => d.id === docId); if (!doc || !id) return null;
+  const link = id.startsWith('data-') ? id.slice(5) : id;
+  const i = doc.fields.findIndex(f => f[4] === link);
+  if (i >= 0) return i;
+  if (docId === 'credit') return id === 'former' ? 4 : 2;
+  if (docId === 'gift') return 3;
+  return null;
+}
+function showDocFocus() {
+  const mk = document.querySelector('.snippet mark.focus');
+  if (mk) setTimeout(() => mk.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30);
+  else { const p = document.querySelector('.docpanel'); if (p) p.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+}
 function renderDocPanel() {
   const groups = [...new Set(DOCS.map(d => d.group))];
   const doc = DOCS.find(d => d.id === state.doc) || DOCS[0];
   const st = docStatus(doc);
   const cond = doc.cond ? CONDS.find(c => c.id === doc.cond) : null;
+  const flagged = doc.fields.filter(f => docCheck(f)[0] !== 'ok').length;
   return `<aside class="card docpanel" aria-label="Documents">
     <div class="an-head"><div><div class="an-c">eFolder</div><h3>Documents <span class="count">${DOCS.length}</span></h3></div><button class="btn sm" data-act="split">Close</button></div>
     <ul class="doclist">${groups.map(g => `<li class="grp">${g}</li>${DOCS.filter(d => d.group === g).map(d => { const s = docStatus(d); return `<li><button data-doc="${d.id}" aria-current="${d.id === doc.id}"><span class="dn">${d.name}</span>${chip(s[0], s[1])}</button></li>`; }).join('')}`).join('')}</ul>
     <div class="pad stack" style="padding-bottom:0">
       <div class="section-h"><h3>${doc.name}</h3>${chip(st[0], st[1])}</div>
-      <div class="small muted">${doc.source} · ${doc.rec}${cond ? ` · satisfies condition <b>${cond.id}</b> (${cond.status})` : ''}</div>
+      <div class="small muted">${doc.source} · ${doc.rec}${cond ? ` · ${cond.cat} condition: ${cond.title} (${cond.status})` : ''}</div>
     </div>
-    ${doc.fields.length ? `<div class="paper">
-      <h4>${doc.name}</h4><div class="muted" style="margin-bottom:8px">Document view · ${doc.source.includes('digital') || doc.source.includes('IRS') ? 'pulled digitally, no upload' : 'classified automatically'}</div>
-      ${doc.tx ? `<table><tbody>${doc.tx.map(t => `<tr class="${t[3] ? 'hl' : ''}"><td class="mono">${t[0]}</td><td>${t[1]}</td><td class="r num">${t[2]}</td></tr>`).join('')}</tbody></table>`
-        : `<table><tbody>${doc.fields.map(f => `<tr><td class="muted">${f[0]}</td><td class="num">${f[1]}</td></tr>`).join('')}</tbody></table>`}
+    ${doc.fields.length ? `<div class="paper snippet">
+      <div class="sn-bar"><span>Snippet · ${doc.source.includes('digital') || doc.source.includes('IRS') ? 'pulled digitally' : 'read automatically'}</span><span class="sn-key"><i class="k-ok"></i>matches <i class="k-warn"></i>check <i class="k-bad"></i>issue</span></div>
+      ${docSnippet(doc)}
     </div>
-    <div class="an-head" style="border-top:1px solid var(--line)"><h3>Extracted data</h3><span class="small muted">Checked against the loan file</span></div>
-    <div class="tbl"><table><tbody>${doc.fields.map(f => { const c = docCheck(f); return `<tr><td class="small muted">${f[0]}</td><td class="num small">${f[1]}</td><td>${chip(c[0], c[0] === 'ok' ? 'OK' : c[0] === 'bad' ? 'Issue' : 'Check')}${c[1] ? `<div class="note">${c[1]}</div>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`
-    : `<div class="pad muted">Ordered automatically. It will be classified, read and matched to condition ${doc.cond} when it arrives.</div>`}
+    <div class="an-head" style="border-top:1px solid var(--line)"><h3>Extracted data</h3><span class="small muted">${flagged ? `${flagged} to look at · ` : ''}Click a row to find it</span></div>
+    <div class="tbl"><table><tbody>${doc.fields.map((f, i) => { const c = docCheck(f); return `<tr class="xrow ${state.docFocus === i ? 'focus' : ''}" data-docf="${i}" tabindex="0"><td class="small"><span class="xnum x-${c[0]}">${i + 1}</span></td><td class="small muted">${f[0]}</td><td class="num small">${f[1]}</td><td>${chip(c[0], c[0] === 'ok' ? 'OK' : c[0] === 'bad' ? 'Issue' : 'Check')}${c[1] ? `<div class="note">${c[1]}</div>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`
+    : `<div class="paper snippet"><div class="sn-empty">Not received yet. Ordered automatically. It will be read and matched to condition ${doc.cond} when it arrives.</div></div>`}
   </aside>`;
 }
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-docf]');
+  if (f) { const i = Number(f.dataset.docf); state.docFocus = state.docFocus === i && f.tagName === 'MARK' ? null : i; render(); showDocFocus(); return; }
+  const lt = e.target.closest('[data-lt]');
+  if (!lt) return;
+  const a = lt.dataset.lt;
+  if (a === 'sum') { state.summaryOpen = true; state.letterOpen = false; audit(PEOPLE[roleNow()] + ' (' + roleNow() + ')', 'Reviewed loan summary (1008)'); }
+  if (a === 'sumdl') { saveHtml(`loan-summary-${LOAN.id}.html`, `Loan summary · ${LOAN.id}`, `<div class="lt-sheet sm-sheet">${summaryBody()}</div>`, 'Loan summary'); return; }
+  if (a === 'open') { state.letterOpen = true; state.summaryOpen = false; audit(PEOPLE[roleNow()] + ' (' + roleNow() + ')', `Generated ${approvalStatus().ok ? 'approval' : 'status'} letter`); }
+  if (a === 'close') { state.letterOpen = false; state.summaryOpen = false; }
+  if (a === 'print') { window.print(); return; }
+  if (a === 'download') { downloadLetter(); return; }
+  render();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.docf !== undefined) e.target.click(); if (e.key === 'Escape' && (state.letterOpen || state.summaryOpen || state.newLoanOpen)) { state.letterOpen = state.summaryOpen = state.newLoanOpen = false; render(); } });
+
+// ---------- loan summary (1008 view) ----------
+function summaryBody() {
+  const L = LOAN, st = approvalStatus(), lt = ltvCalc(), d = dti(), r = reserves(), rd = readiness();
+  const sec = (t, rows) => `<section class="sm-sec"><h2 class="lt-h2">${t}</h2><table class="lt-tbl"><tbody>${rows.filter(Boolean).map(x => `<tr${x[2] ? ' class="sm-total"' : ''}><th>${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join('')}</tbody></table></section>`;
+  const purpose = L.purpose === 'Refinance' ? `Refinance${L.refiType ? ' · ' + L.refiType : ''}` : L.purpose;
+  const other = LIABS.reduce((s, l) => s + l.used, 0);
+  const ratio = L.docType === 'DSCR' ? [['DSCR', ratioLine()[1]], ['Market rent (appraisal)', money(L.marketRent) + '/mo']] : [['Housing ratio (front)', d.front.toFixed(2) + '%'], ['Total debt ratio (back)', d.back.toFixed(2) + '%']];
+  const counts = Object.keys(COND_CATS).map(k => { const all = CONDS.filter(c => c.cat === k); return `<span class="sm-pill">${k}: ${all.filter(c => c.status === 'Open').length} open of ${all.length}</span>`; }).join('');
+  return `<div class="lt-top"><div class="lt-brand"><span class="lt-mark">K</span><div><b>Loan summary</b><div>Uniform Underwriting and Transmittal Summary · 1008 view</div></div></div><div class="lt-meta">${esc(L.id)}<br>As of ${esc(now())}</div></div>
+    <div class="sm-status ${st.ok ? 'ok' : ''}"><div><span>Loan status</span><b>${esc(st.label)}</b></div><div><span>Milestone</span><b>${esc(mayaMs())}</b></div><div><span>Ready for clear to close</span><b>${rd.pct}%</b></div><div><span>Conditions open</span><b>${CONDS.filter(c => c.status === 'Open').length} of ${CONDS.length}</b></div></div>
+    <div class="sm-cols">
+    ${sec('I. Borrower and property', [['Borrower', L.borrower], ['Co-borrower', 'None'], ['Property address', L.address], ['Property type', L.propertyType], ['Number of units', L.units], ['Occupancy', L.occupancy], L.purpose === 'Purchase' ? ['Sales price', money(L.price)] : null, ['Appraised value', money(655000)], ['Property rights', 'Fee simple'], ['First-time homebuyer', L.fthb]])}
+    ${sec('II. Mortgage information', [['Loan type', programName()], ['Loan purpose', purpose], ['Lien position', 'First mortgage'], ['Loan amount', money(L.amount)], ['Note rate', L.rate.toFixed(3) + '%'], ['Loan term', L.term + ' months'], ['Amortization', 'Fixed rate'], ['Rate lock expires', fmtLong(parseDate(L.lockExp))], ['Investor', L.investor], ['Documentation', L.docType === 'Alt doc' ? `Alt doc · ${L.altDoc || '—'}` : L.docType]])}
+    ${sec('III. Income and payments', [['Base income (borrower)', money(L.income, 2) + '/mo'], ['Total stable income', money(L.income, 2) + '/mo', 1], ['First mortgage P&I', money(pAndI, 2)], ['Hazard insurance', money(L.hoi, 2)], ['Property taxes', money(L.taxes, 2)], ['HOA fees', money(L.hoa, 2)], ['Total primary housing', money(housingPmt(), 2), 1], [`All other payments (${LIABS.length} debts)`, money(other, 2)], ['Total all monthly payments', money(housingPmt() + other, 2), 1]])}
+    ${sec('IV. Qualifying ratios and risk', [...ratio, ['LTV / CLTV / HCLTV', `${lt.ltv.toFixed(2)}% / ${lt.cltv.toFixed(2)}% / ${lt.cltv.toFixed(2)}%`], ['Representative credit score', '742'], ['AUS recommendation', 'DU Approve/Eligible · run 3'], ['Reserves', `${money(r.amt)} · ${r.months.toFixed(1)} months`], ['Income type', L.incomeType], ['Level of property review', 'Interior and exterior appraisal'], ['Underwriter', PEOPLE.Underwriter]])}
+    </div>
+    <h2 class="lt-h2">V. Conditions</h2><div class="sm-pills">${counts}</div>
+    ${Object.keys(COND_CATS).map(k => { const cs = CONDS.filter(c => c.cat === k); return cs.length ? `<h3 class="lt-h3">${k} · ${COND_CATS[k][0]}</h3><table class="lt-tbl sm-conds"><tbody>${cs.map(c => `<tr><td>${esc(c.title)}<div class="lt-own">${esc(c.type)} · owner ${esc(ownerOf(c))}${c.waivedReason ? ' · waived: ' + esc(c.waivedReason) : ''}</div></td><td class="sm-st st-${c.status.toLowerCase()}">${c.status}${c.status === 'Open' && c.stage ? `<div class="lt-own">${esc(COND_STAGE[c.stage][0])}</div>` : ''}</td></tr>`).join('')}</tbody></table>` : ''; }).join('')}
+    <p class="lt-small">Built from the live loan file. Sample data for the Keystone prototype.</p>`;
+}
+function renderSummary() {
+  return `<div class="drawer-back" data-lt="close"></div>
+  <div class="letter-modal" role="dialog" aria-label="Loan summary">
+    <div class="letter-bar"><div><b>Loan summary (1008)</b><div class="small muted">${LOAN.borrower} · ${LOAN.id}</div></div>
+      <div class="row" style="gap:6px"><button class="btn sm" data-lt="open">Approval letter</button><button class="btn sm" data-lt="sumdl">Download</button><button class="btn sm" data-lt="print">Print or save as PDF</button><button class="btn sm" data-lt="close">Close</button></div></div>
+    <div class="letter-scroll"><div class="lt-sheet sm-sheet">${summaryBody()}</div></div>
+  </div>`;
+}
+const SUM_CSS = `.sm-status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 4px;padding:10px 12px;border-radius:6px;background:#FBF0DC}.sm-status.ok{background:#E4F2E9}.sm-status span{display:block;font-size:11px;color:#5b665f}.sm-status b{font-size:14px}.sm-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.sm-total th,.sm-total td{font-weight:700;color:#0F3A2C}.sm-pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.sm-pill{border:1px solid #d6ddd8;border-radius:99px;padding:2px 10px;font-size:12px}.sm-conds td{font-weight:400}.sm-st{width:150px;font-weight:600!important}.st-open{color:#9A6200}.st-cleared{color:#2E7A4D}.st-waived{color:#5b665f}@media (max-width:700px){.sm-cols{grid-template-columns:1fr}.sm-status{grid-template-columns:1fr 1fr}}`;
+
+{ const st = document.createElement('style'); st.textContent = SUM_CSS; document.head.appendChild(st); }
+// ---------- start a new loan (LO and branch manager) ----------
+const NEW_PROGRAMS = ['Conventional', 'FHA', 'VA', 'USDA', 'Jumbo', 'HELOC', 'NQM - 12M Bank Statement', 'NQM - DSCR'];
+function renderNewLoan() {
+  return `<div class="drawer-back" data-nl="close"></div>
+  <form class="letter-modal nl-modal" id="newLoanForm" role="dialog" aria-label="Start a new loan">
+    <div class="letter-bar"><div><b>Start a new loan</b><div class="small muted">Creates the file, assigns you as loan officer and sends the borrower an application link.</div></div><button class="btn sm" type="button" data-nl="close">Close</button></div>
+    <div class="pad nl-grid">
+      <label>Borrower name<input name="name" required placeholder="First and last name" autocomplete="off"></label>
+      <label>Borrower email<input name="email" type="email" placeholder="name@example.com" autocomplete="off"></label>
+      <label>Loan purpose<select name="purpose"><option>Purchase</option><option>Refinance</option><option>HELOC</option></select></label>
+      <label>Loan type<select name="program">${NEW_PROGRAMS.map(p => `<option>${p}</option>`).join('')}</select></label>
+      <label>Estimated loan amount<input name="amount" inputmode="numeric" placeholder="$400,000" required></label>
+      <label>Occupancy<select name="occ"><option>Primary residence</option><option>Second home</option><option>Investment</option></select></label>
+      <label class="nl-wide">Subject property address<input name="addr" placeholder="Street, city, state (or TBD for pre-approval)" autocomplete="off"></label>
+      <div class="nl-wide small muted" id="nlMsg">Property type is checked against county records as soon as the address is entered, before pricing.</div>
+    </div>
+    <div class="pad row" style="justify-content:flex-end;gap:8px;padding-top:0"><button class="btn sm" type="button" data-nl="close">Cancel</button><button class="btn sm primary" type="submit">Create loan</button></div>
+  </form>`;
+}
+let NEW_SEQ = 10500;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-nl]'); if (!b) return;
+  if (b.dataset.nl === 'open') state.newLoanOpen = true;
+  if (b.dataset.nl === 'close') state.newLoanOpen = false;
+  render(); if (state.newLoanOpen) setTimeout(() => { const i = document.querySelector('#newLoanForm [name=name]'); if (i) i.focus(); }, 0);
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'newLoanForm') return;
+  e.preventDefault();
+  const f = new FormData(e.target), amt = Number(String(f.get('amount')).replace(/[^0-9.]/g, ''));
+  if (!amt) { $('#nlMsg').textContent = 'Enter the estimated loan amount.'; $('#nlMsg').style.color = 'var(--bad)'; return; }
+  const name = String(f.get('name')).trim().replace(/[<>&"]/g, ''), id = 'LN-2026-' + (++NEW_SEQ);
+  PIPE.unshift([name, id, 'Loan origination', 0, '—', amt, `New · ${String(f.get('program'))} ${String(f.get('purpose')).toLowerCase()} · application sent`]);
+  state.newLoanOpen = false; state.sel = id; render();
+  toast(`${id} created for ${name}. Application link sent.`);
+});
 
 function renderPipeline() { return renderQueue(); }
 
@@ -1895,14 +2220,14 @@ function renderReporting() {
 document.addEventListener('click', e => {
   const al = e.target.closest('[data-alertdoc],[data-alertgo]');
   if (al) {
-    if (al.dataset.alertdoc) { state.split = true; state.doc = al.dataset.alertdoc; state.alertsOpen = false; }
+    if (al.dataset.alertdoc) { state.split = true; state.doc = al.dataset.alertdoc; state.docFocus = alertFocus(al.closest('[data-alertid]')?.dataset.alertid, al.dataset.alertdoc); state.alertsOpen = false; render(); showDocFocus(); return; }
     else { const a = allAlerts().find(x => x.id === al.dataset.alertgo); state.tab = a.go; if (a.page !== undefined) state.appPage = a.page; state.alertsOpen = false; }
     render(); return;
   }
   const el = e.target.closest('[data-view],[data-tab],[data-goto],[data-act],[data-open],[data-doc],[data-row]');
   if (!el) return;
   if (el.dataset.view) { if (el.dataset.view === 'docs') { state.view = 'loan'; state.split = true; } else if (el.dataset.view === 'loan' && state.view !== 'loan') { openLoan(); return; } else state.view = el.dataset.view; render(); window.scrollTo({ top: 0 }); return; }
-  if (el.dataset.doc) { state.view = 'loan'; state.split = true; state.doc = el.dataset.doc; render(); return; }
+  if (el.dataset.doc) { state.view = 'loan'; state.split = true; state.doc = el.dataset.doc; state.docFocus = el.dataset.focus !== undefined ? Number(el.dataset.focus) : null; render(); showDocFocus(); return; }
   if (el.dataset.tab) { state.tab = el.dataset.tab; render(); return; }
   if (el.dataset.goto === 'alerts') { state.alertsOpen = true; render(); return; }
   if (el.dataset.page) state.appPage = Number(el.dataset.page);
@@ -1924,7 +2249,8 @@ document.addEventListener('click', e => {
     const u2 = CONDS.find(c => c.id === 'U2'); u2.title = 'Westlake Financial: provide statement and payoff';
     toast('Liability added. DTI updated. DU rerun needed.');
   }
-  if (act === 'condtab') { state.condTab = el.dataset.v; }
+  if (act === 'condview') { state.condView = el.dataset.v; }
+  if (act === 'condcat') { state.condCat = el.dataset.v; }
   if (act === 'split') { state.split = !state.split; }
   if (act === 'period') { state.period = el.dataset.v; }
   if (act === 'alerts') { state.alertsOpen = true; }
@@ -1935,7 +2261,7 @@ document.addEventListener('click', e => {
     const f = [...closingFindings(), ...postFindings()].find(x => x.id === el.dataset.id);
     const res = act === 'auditFix' ? 'Resolved' : act === 'auditAccept' ? 'Accepted with note' : null;
     if (res) { state.auditRes[f.id] = res; audit(who, `Audit finding ${res.toLowerCase()}: ${f.field}`, ['Open', res]); toast(`${f.field}: ${res.toLowerCase()}`); }
-    else { CONDS.push({ id: 'F' + (CONDS.length + 1), list: 'uw', title: `Closing agent: ${f.issue || f.field}`, assigned: 'Closer', signoff: 'Funder', timing: 'Prior to funding', status: 'Open', source: 'Closing audit', released: true }); audit(who, `Requested from closing agent: ${f.field}`); toast('Request sent to the closing agent and added as a prior-to-funding condition'); }
+    else { CONDS.push({ id: 'F' + (CONDS.length + 1), list: 'uw', cat: 'PTF', type: 'Closing', from: 'Settlement agent', title: `Closing agent: ${f.issue || f.field}`, signoff: 'Closer/Funder', status: 'Open', stage: 'requested', source: 'Closing audit', released: true }); audit(who, `Requested from closing agent: ${f.field}`); toast('Request sent to the closing agent and added as a prior-to-funding condition'); }
   }
   if (act === 'demoDocsBack') { state.decision = 'Final approved'; state.ms = 12; [7, 8, 9, 10, 11, 12].forEach(i => state.msDates[i] = [now(), 'Prototype']); audit(who, 'Prototype: moved loan to Closing audit with signed package uploaded'); audit('System', 'Ran closing audit on the signed package'); toast('Signed package received. Closing audit ran.'); }
   if (act === 'demoFunded') { state.decision = 'Final approved'; state.ms = 17; ['cd6', 'cx1', 'cx4', 'cx3', 'cd7'].forEach(id => state.auditRes[id] = state.auditRes[id] || 'Resolved'); [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].forEach(i => state.msDates[i] = [now(), 'Prototype']); audit(who, 'Prototype: moved loan to Post-close audit (funded)'); toast('Loan funded. Post-close audit ran.'); }
@@ -1960,30 +2286,30 @@ document.addEventListener('click', e => {
   if (act === 'reprice') { state.lastRun = now(); audit(who, 'Re-ran pricing with verified data: 6.125%, 0.18 points (no change)'); toast('Pricing re-run. No change: inputs were already verified.'); }
   if (act === 'wfdone') { const st = Object.values(WORKFLOWS).flatMap(w => w.steps).find(x => x.key === el.dataset.key); state.manual[el.dataset.key] = true; audit(who, `Completed workflow step: ${st.t}`); toast('Step done. Next step is up.'); }
   if (act === 'release') {
-    const c = CONDS.find(x => x.id === el.dataset.id); c.status = 'Open'; c.released = true;
-    audit(who, `Validated condition and released to ${c.assigned === 'Borrower' ? 'borrower portal' : c.assigned}: ${c.title}`);
+    const c = CONDS.find(x => x.id === el.dataset.id); c.stage = 'requested'; c.released = true;
+    audit(who, `Validated condition and released to ${c.from === 'Borrower' ? 'borrower portal' : ownerOf(c)}: ${c.title}`);
     toast('Condition validated and released');
   }
   if (act === 'releaseAll') {
-    CONDS.filter(c => c.status === 'Added').forEach(c => { c.status = 'Open'; c.released = true; audit(who, `Validated condition and released: ${c.title}`); });
+    CONDS.filter(c => c.status === 'Open' && c.stage === 'new').forEach(c => { c.stage = 'requested'; c.released = true; audit(who, `Validated condition and released: ${c.title}`); });
     toast('All draft conditions validated and released');
   }
   if (act === 'clear') {
     const c = CONDS.find(x => x.id === el.dataset.id);
-    if (role !== c.signoff || c.status !== 'Satisfied') return;
-    audit(who, `Cleared condition: ${c.title}`, [c.status, 'Cleared']); c.status = 'Cleared'; c.by = `Cleared by ${who}`;
+    if (!isRole(role, c.signoff) || c.stage !== 'received') return;
+    audit(who, `Cleared condition: ${c.title}`, ['Open', 'Cleared']); c.status = 'Cleared'; c.stage = ''; c.by = `Cleared by ${who}`;
     toast('Condition cleared and logged');
   }
   if (act === 'satisfy') {
     const c = CONDS.find(x => x.id === el.dataset.id);
-    audit(who, `Marked condition satisfied: ${c.title}`, ['Open', 'Satisfied']); c.status = 'Satisfied'; c.note = `Satisfied ${now()}`;
-    toast(`Satisfied. Waiting for ${c.signoff} sign-off.`);
+    audit(who, `Marked condition received: ${c.title}`, ['Open · requested', 'Open · received']); c.stage = 'received'; c.note = `Received ${now()}`;
+    toast(`Received. Waiting for ${c.signoff} sign-off.`);
   }
   if (act === 'waiveStart') { state.waiving = el.dataset.id; }
   if (act === 'waiveCancel') { state.waiving = null; }
   if (act === 'waive') {
     const c = CONDS.find(x => x.id === el.dataset.id); const reason = $('#waive-' + c.id).value;
-    audit(who, `Waived condition: ${c.title} (${reason})`, [c.status, 'Waived']); c.status = 'Waived'; c.waivedReason = reason; c.by = `Waived by ${who}`; state.waiving = null;
+    audit(who, `Waived condition: ${c.title} (${reason})`, [c.status, 'Waived']); c.status = 'Waived'; c.stage = ''; c.waivedReason = reason; c.by = `Waived by ${who}`; state.waiving = null;
     toast('Condition waived. Reason logged.');
   }
   if (act === 'acceptFee') {
@@ -2022,7 +2348,7 @@ function searchIndex() {
   out.push({ label: 'Alerts', where: 'Panel', alerts: true });
   appFields().forEach((pg, i) => pg.forEach(f => { if (f.length > 1) out.push({ label: f[0], where: `1003 · page ${i + 1}`, tab: 'app', page: i }); }));
   DOCS.forEach(d => out.push({ label: d.name, where: 'Document', doc: d.id }));
-  CONDS.forEach(c => out.push({ label: c.title, where: 'Condition', tab: 'conditions', list: c.list }));
+  CONDS.forEach(c => out.push({ label: c.title, where: `Condition · ${c.cat}`, tab: 'conditions' }));
   return out;
 }
 // ---------- alerts ----------
@@ -2057,7 +2383,7 @@ function allAlerts() {
 const fixAlerts = () => allAlerts().filter(a => a.fix);
 function renderAlerts() {
   const list = allAlerts(), fixes = list.filter(a => a.fix), notes = list.filter(a => !a.fix);
-  const card = a => `<li class="alert-card sev-${a.sev}">
+  const card = a => `<li class="alert-card sev-${a.sev}" data-alertid="${a.id}">
     <div class="row spread"><span class="small muted">${a.cat}</span>${a.fix ? chip(a.sev === 'bad' ? 'bad' : 'warn', a.sev === 'bad' ? 'Missing' : 'Doesn’t match') : chip('info', 'Heads up')}</div>
     <b>${a.title}</b>
     <div class="small">${a.detail}</div>
@@ -2073,7 +2399,7 @@ function renderAlerts() {
   </aside>`;
 }
 function openLoan() { state.view = 'loan'; state.tab = myTab(); render(); window.scrollTo({ top: 0 }); }
-function tryOpen(id) { if (id === LOAN.id) openLoan(); else { state.sel = id; toast('Only Maya Okafor’s file is built out in this prototype.'); } }
+function tryOpen(id) { if (id === LOAN.id) openLoan(); else { state.sel = id; toast(Number(id.slice(-5)) > 10500 ? 'New file started. Waiting on the borrower’s application. Only Maya Okafor’s file is built out in this prototype.' : 'Only Maya Okafor’s file is built out in this prototype.'); } }
 document.addEventListener('input', e => {
   if (e.target.id !== 'loanSearch') return;
   const q = e.target.value.trim().toLowerCase(), box = $('#searchResults');
@@ -2084,7 +2410,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-hit]'); const box = $('#searchResults');
-  if (b && box) { const h = box._hits[Number(b.dataset.hit)]; if (h.alerts) state.alertsOpen = true; else if (h.doc) { state.split = true; state.doc = h.doc; } else { state.tab = h.tab; if (h.page !== undefined) state.appPage = h.page; if (h.list) state.condTab = h.list; } render(); return; }
+  if (b && box) { const h = box._hits[Number(b.dataset.hit)]; if (h.alerts) state.alertsOpen = true; else if (h.doc) { state.split = true; state.doc = h.doc; } else { state.tab = h.tab; if (h.page !== undefined) state.appPage = h.page; } render(); return; }
   if (box && !e.target.closest('.search')) box.hidden = true;
 }, true);
 document.addEventListener('dblclick', e => { const tr = e.target.closest('tr[data-row]'); if (tr) tryOpen(tr.dataset.row); });

@@ -28,10 +28,12 @@ Most lenders run an LOS plus a dozen outside tools for verifications, income cal
 ## Try the prototype
 
 1. Open the prototype, pick a role on the sign-in screen and sign in.
-2. Double-click a loan in the pipeline.
-3. Use the side menu to move through the loan application, the four C's (credit, income, assets, property), conditions and documents.
-4. Click **Alerts** to see gaps between the application and verified data, and fix them in one click.
-5. Sign out to switch roles and see each role's workflow and reporting.
+2. As a loan officer or branch manager, try **+ Start a new loan**. Then double-click Maya Okafor's loan in the pipeline.
+3. Click **Review loan summary** for a 1008-style view of the loan, its status and every condition.
+4. Open **Conditions** to see outstanding, cleared and waived conditions by category (PTA, PTD, PTF, PTS), and download the **Approval letter**.
+5. Open a document to see a snippet of the page with the extracted data highlighted.
+6. Click **Alerts** to see gaps between the application and verified data, and fix them in one click.
+7. Sign out to switch roles and see each role's workflow and reporting.
 
 ## Built with
 
